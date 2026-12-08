@@ -1,0 +1,73 @@
+"""Unit tests for scripts/memory_store.py."""
+
+from __future__ import annotations
+
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
+import memory_store  # noqa: E402
+
+
+class TestMemoryStore(unittest.TestCase):
+    def setUp(self) -> None:
+        self.tmp = tempfile.TemporaryDirectory()
+        self.store_path = Path(self.tmp.name) / ".coding-brain" / "memory.json"
+
+    def tearDown(self) -> None:
+        self.tmp.cleanup()
+
+    def test_add_and_query_roundtrip(self) -> None:
+        created = memory_store.add_entry(
+            self.store_path,
+            kind="decision",
+            title="Use atomic writes",
+            summary="Temp file + os.replace avoids partial JSON writes.",
+            tags=["storage", "reliability"],
+            files=["scripts/memory_store.py"],
+        )
+        self.assertEqual(created["kind"], "decision")
+        self.assertEqual(created["tags"], ["reliability", "storage"])
+
+        results = memory_store.query_entries(self.store_path, q="atomic")
+        self.assertEqual(len(results), 1)
+        self.assertEqual(results[0]["id"], created["id"])
+
+    def test_query_filters_by_kind_and_limit(self) -> None:
+        memory_store.add_entry(
+            self.store_path, kind="bugfix", title="Fix A", summary="First bug"
+        )
+        memory_store.add_entry(
+            self.store_path, kind="pattern", title="Pattern B", summary="Use helper"
+        )
+        memory_store.add_entry(
+            self.store_path, kind="bugfix", title="Fix C", summary="Second bug"
+        )
+
+        bugfixes = memory_store.query_entries(self.store_path, kind="bugfix", limit=1)
+        self.assertEqual(len(bugfixes), 1)
+        self.assertEqual(bugfixes[0]["title"], "Fix C")
+
+    def test_validation_rejects_bad_inputs(self) -> None:
+        with self.assertRaises(ValueError):
+            memory_store.add_entry(
+                self.store_path, kind="invalid", title="T", summary="S"
+            )
+        with self.assertRaises(ValueError):
+            memory_store.add_entry(
+                self.store_path, kind="decision", title="   ", summary="S"
+            )
+        with self.assertRaises(ValueError):
+            memory_store.query_entries(self.store_path, limit=0)
+
+    def test_corrupted_json_raises_value_error(self) -> None:
+        self.store_path.parent.mkdir(parents=True, exist_ok=True)
+        self.store_path.write_text("{not-json", encoding="utf-8")
+        with self.assertRaises(ValueError):
+            memory_store.load_store(self.store_path)
+
+
+if __name__ == "__main__":
+    unittest.main()

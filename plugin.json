@@ -1,0 +1,20 @@
+{
+  "name": "coding-brain",
+  "displayName": "Coding Brain",
+  "version": "1.0.0",
+  "description": "Unified engineering brain for Antigravity: codebase impact analysis, persistent cross-session memory, multi-agent planning/coding/review pipelines, and full-stack architecture.",
+  "logo": "assets/logo.svg",
+  "author": {
+    "name": "eistiakahmed",
+    "url": "https://github.com/eistiakahmed"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/eistiakahmed/coding-brain"
+  },
+  "suggestedPrompts": [
+    "Analyze impact and plan a new feature using Coding Brain",
+    "Recall past architectural decisions and bugfixes from Brain Memory",
+    "Run the full-stack Coding Brain pipeline to build and verify a module"
+  ]
+}
