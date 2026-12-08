@@ -99,44 +99,52 @@ coding-brain/
 
 ## Installation (Multi-Agent: Antigravity, Claude Code, Codex, Cursor, Windsurf)
 
-Clone once:
+### Option A: One-Command `npx` (Recommended — No Clone Needed)
+
+Run directly from GitHub right away (or from npm once published):
+
+```bash
+# Install for Antigravity, ~/.agents/skills, Claude Code, and Codex at once
+npx -y github:eistiakahmed/coding-brain install all
+
+# Or target a single agent:
+npx -y github:eistiakahmed/coding-brain install antigravity
+npx -y github:eistiakahmed/coding-brain install claude
+npx -y github:eistiakahmed/coding-brain install codex
+npx -y github:eistiakahmed/coding-brain install agents
+npx -y github:eistiakahmed/coding-brain install cursor
+
+# Diagnostics & memory CLI via npx
+npx -y github:eistiakahmed/coding-brain doctor
+npx -y github:eistiakahmed/coding-brain memory query --q "auth"
+```
+
+*(Once published to npm with `npm publish --access public`, replace `github:eistiakahmed/coding-brain` with `@eistiakahmed/coding-brain`.)*
+
+### Option B: Git Clone + Local Installer
 
 ```bash
 git clone https://github.com/eistiakahmed/coding-brain.git ~/.gemini/antigravity/scratch/coding-brain
 cd ~/.gemini/antigravity/scratch/coding-brain
-chmod +x scripts/install.sh scripts/mcp_server.py
-```
-
-Then run the universal installer for your agent(s):
-
-```bash
-# Install for Antigravity, ~/.agents/skills, Claude Code, and Codex at once
 ./scripts/install.sh all
-
-# Or target a single agent:
-./scripts/install.sh antigravity   # Symlinks plugin -> ~/.gemini/config/plugins/coding-brain
-./scripts/install.sh claude        # Symlinks skills -> ~/.claude/skills/
-./scripts/install.sh codex         # Symlinks skills -> ~/.codex/skills/
-./scripts/install.sh agents        # Symlinks skills -> ~/.agents/skills/
-./scripts/install.sh cursor        # Copies .cursor/rules/coding-brain.mdc into current repo
 ```
 
-### Universal MCP Server Setup (`scripts/mcp_server.py`)
+### Universal MCP Server Setup (`npx` or `scripts/mcp_server.py`)
 
-Any MCP-compatible agent (Antigravity, Claude Code, Cursor, Codex, Windsurf) can call `brain_memory_add`, `brain_memory_query`, and `brain_memory_list` natively over `stdio` using [`mcp_config.json`](mcp_config.json):
+Any MCP-compatible agent (Antigravity, Claude Code, Cursor, Codex, Windsurf) can call `brain_memory_add`, `brain_memory_query`, and `brain_memory_list` natively over `stdio`:
 
 ```json
 {
   "mcpServers": {
     "coding-brain-memory": {
-      "command": "python3",
-      "args": [
-        "/home/YOUR_USER/.gemini/antigravity/scratch/coding-brain/scripts/mcp_server.py"
-      ]
+      "command": "npx",
+      "args": ["-y", "github:eistiakahmed/coding-brain", "mcp"]
     }
   }
 }
 ```
+
+Or run `scripts/mcp_server.py` directly via [`mcp_config.json`](mcp_config.json).
 
 > **Project-level instructions**: Root [`AGENTS.md`](AGENTS.md) (Codex / Gemini CLI / Antigravity) and [`CLAUDE.md`](CLAUDE.md) (Claude Code) are included so any agent opening this repo picks up the rules automatically.
 

@@ -1,0 +1,49 @@
+{
+  "name": "@eistiakahmed/coding-brain",
+  "version": "1.0.0",
+  "description": "Unified engineering brain plugin & MCP server for Antigravity, Claude Code, Codex, Cursor, and Windsurf.",
+  "type": "module",
+  "license": "MIT",
+  "author": "eistiakahmed <https://github.com/eistiakahmed>",
+  "homepage": "https://github.com/eistiakahmed/coding-brain#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/eistiakahmed/coding-brain.git"
+  },
+  "bin": {
+    "coding-brain": "./bin/cli.mjs"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "keywords": [
+    "antigravity",
+    "claude-code",
+    "codex",
+    "cursor",
+    "mcp",
+    "ai-agents",
+    "coding-agent",
+    "skills"
+  ],
+  "files": [
+    "bin/",
+    "skills/",
+    "agents/",
+    "rules/",
+    "scripts/",
+    "workflows/",
+    "assets/",
+    "docs/",
+    ".cursor/",
+    "plugin.json",
+    "mcp_config.json",
+    "AGENTS.md",
+    "CLAUDE.md",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "test": "node --test tests/test_cli.mjs && python3 -m unittest discover -s tests -p \"test_*.py\" -v"
+  }
+}
