@@ -45,6 +45,27 @@ test("CLI setup --dry-run reports companion status and exits 0", () => {
   assert.match(res.stdout, /Antigravity Marketplace companions:/);
 });
 
+test("CLI learn --help prints usage and exits 0", () => {
+  const res = spawnSync("node", [CLI, "learn", "--help"], { encoding: "utf-8" });
+  assert.equal(res.status, 0, res.stderr);
+  assert.match(res.stdout, /Generate a GenZ SKILL\.md/);
+});
+
+test("PreToolUse hook blocks destructive rm -rf / and allows safe commands", () => {
+  const hook = path.resolve(__dirname, "..", "scripts", "hooks", "pre_tool.sh");
+  const blocked = spawnSync("bash", [hook], {
+    input: JSON.stringify({ command: "rm -rf /" }),
+    encoding: "utf-8",
+  });
+  assert.equal(blocked.status, 2);
+
+  const allowed = spawnSync("bash", [hook], {
+    input: JSON.stringify({ command: "git status" }),
+    encoding: "utf-8",
+  });
+  assert.equal(allowed.status, 0);
+});
+
 test("CLI rejects unknown command and invalid install target", () => {
   const badCmd = spawnSync("node", [CLI, "nope"], { encoding: "utf-8" });
   assert.equal(badCmd.status, 1);

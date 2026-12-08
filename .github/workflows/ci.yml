@@ -17,13 +17,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
-      - name: Validate JSON configs
-        run: jq empty plugin.json && jq empty package.json
-      - name: Syntax-check installer
-        run: bash -n scripts/install.sh
-      - name: Run Node CLI tests
-        run: node --test tests/test_cli.mjs
-      - name: Run Python tests
-        run: python3 -m unittest discover -s tests -p "test_*.py" -v
+      - name: Run universal GenZ quality gate
+        run: ./scripts/gate.sh
       - name: Verify npm package tarball
         run: npm pack --dry-run

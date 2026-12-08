@@ -32,7 +32,13 @@ npx -y github:eistiakahmed/GenZ doctor
 # Check & auto-install supported companion tools (gitnexus)
 npx -y github:eistiakahmed/GenZ setup
 
-# Persistent cross-session memory
+# Run universal quality gate (syntax, lint, typecheck, tests, secret scan)
+npx -y github:eistiakahmed/GenZ gate
+
+# Generate a new SKILL.md from any documentation URL
+npx -y github:eistiakahmed/GenZ learn https://docs.example.com --name my-skill
+
+# Persistent cross-session memory (SQLite FTS5 + JSON)
 npx -y github:eistiakahmed/GenZ memory add --kind decision --title "..." --summary "..."
 npx -y github:eistiakahmed/GenZ memory query --q "..."
 npx -y github:eistiakahmed/GenZ memory list
@@ -65,6 +71,7 @@ You never need to type `/skill-name`. Plain-language requests automatically rout
 ```text
 GenZ/
 ├── plugin.json                    # Antigravity plugin manifest
+├── hooks.json                     # Deterministic PreToolUse / PostToolUse lifecycle hooks
 ├── package.json                   # @eistiakahmed/genz npx package manifest
 ├── bin/cli.mjs                    # Cross-platform CLI (install, setup, memory, doctor)
 ├── AGENTS.md                      # Universal agent invariants
@@ -77,7 +84,10 @@ GenZ/
 │   └── brain-fullstack/SKILL.md   # Full-stack backend + UI/UX router
 ├── agents/                        # Subagent role templates (architect, implementer, reviewer)
 ├── scripts/
-│   ├── memory_store.py            # Zero-dependency atomic memory CLI
+│   ├── memory_store.py            # Zero-dependency SQLite FTS5 + JSON memory CLI
+│   ├── skill_from_url.py          # SSRF-safe documentation URL to SKILL.md generator
+│   ├── gate.sh                    # Universal stack-aware quality gate runner
+│   ├── hooks/                     # PreToolUse & PostToolUse shell guardrails
 │   └── install.sh                 # Shell installer
 ├── workflows/
 │   └── genz_pipeline.py           # Multi-agent run_workflow pipeline

@@ -120,6 +120,30 @@ class TestMemoryStore(unittest.TestCase):
 
         self.assertEqual(calls, [FakeMsvcrt.LK_LOCK, FakeMsvcrt.LK_UNLCK])
 
+    def test_fts5_ranked_query_and_rebuild(self) -> None:
+        memory_store.add_entry(
+            self.store_path,
+            kind="architecture",
+            title="Use SQLite FTS5 for memory",
+            summary="Provides BM25 ranked full-text search across thousands of entries.",
+            tags=["sqlite", "search"],
+        )
+        memory_store.add_entry(
+            self.store_path,
+            kind="pattern",
+            title="Validate API boundaries",
+            summary="Always validate request payloads.",
+        )
+        db_path = self.store_path.with_suffix(".db")
+        self.assertTrue(db_path.exists())
+
+        # Remove .db to verify automatic FTS5 rebuild from memory.json on query
+        db_path.unlink()
+        hits = memory_store.query_entries(self.store_path, q="BM25 ranked")
+        self.assertEqual(len(hits), 1)
+        self.assertEqual(hits[0]["title"], "Use SQLite FTS5 for memory")
+        self.assertTrue(db_path.exists())
+
 
 if __name__ == "__main__":
     unittest.main()

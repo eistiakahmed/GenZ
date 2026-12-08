@@ -36,6 +36,7 @@
     "docs/",
     ".cursor/",
     "plugin.json",
+    "hooks.json",
     "AGENTS.md",
     "CLAUDE.md",
     "README.md",

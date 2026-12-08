@@ -68,6 +68,8 @@ File location:
 
 ## 5. Tradeoffs & Decisions
 
-- **Zero-dependency Python stdlib for `memory_store.py`**: Chosen over SQLite/external vector DBs so the plugin works out-of-the-box on any machine without `pip install`. Can be upgraded to SQLite FTS5 later behind the same CLI contract.
+- **Zero-dependency Python stdlib (`sqlite3` FTS5 + JSON) for `memory_store.py`**: Combines human-readable JSON with BM25-ranked SQLite FTS5 indexing out-of-the-box on any machine without `pip install`.
+- **Deterministic Shell Guardrails (`hooks.json` + `scripts/gate.sh`)**: Blocks destructive shell commands on `PreToolUse`, syntax-checks edited files on `PostToolUse`, and auto-detects project stacks in `gate.sh`.
+- **Doc-to-Skill Scaffolding (`scripts/skill_from_url.py`)**: SSRF-safe HTML extractor that generates `skills/<name>/SKILL.md` from public documentation URLs.
 - **Symlinked Plugin Source**: Keeping the repo in `~/.gemini/antigravity/scratch/coding-brain` and symlinking to `~/.gemini/config/plugins/genz` allows clean Git version control and live Antigravity loading simultaneously.
 - **Hard Plan Gate + Subagent Execution**: Enforced in `rules/AGENTS.md`, `AGENTS.md`, `CLAUDE.md`, `.cursor/rules/genz.mdc`, and `skills/genz/SKILL.md` so no agent edits code without an approved plan.

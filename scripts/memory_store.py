@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""Persistent cross-session memory store for Coding Brain.
+"""Persistent cross-session memory store for GenZ.
 
 Stores architectural decisions, bug root-causes, and repository patterns
-in a versioned JSON file with strict input validation and atomic writes.
+in a versioned JSON file paired with a SQLite FTS5 index for fast ranked search.
 """
 
 from __future__ import annotations
@@ -10,6 +10,8 @@ from __future__ import annotations
 import argparse
 import json
 import os
+import re
+import sqlite3
 import sys
 import tempfile
 import uuid
@@ -106,6 +108,65 @@ def _store_lock(path: Path) -> Iterator[None]:
             yield
 
 
+def _fts_db_path(json_path: Path) -> Path:
+    return json_path.with_suffix(".db")
+
+
+def _sync_fts_index(json_path: Path, entries: list[dict[str, Any]]) -> bool:
+    """Rebuild SQLite FTS5 index from entries. Returns False if FTS5 is unavailable."""
+    db_path = _fts_db_path(json_path)
+    try:
+        with sqlite3.connect(db_path) as conn:
+            conn.execute(
+                "CREATE VIRTUAL TABLE IF NOT EXISTS entries_fts USING fts5("
+                "id UNINDEXED, kind, title, summary, tags, files, created_at UNINDEXED, raw_json UNINDEXED)"
+            )
+            conn.execute("DELETE FROM entries_fts")
+            conn.executemany(
+                "INSERT INTO entries_fts(id, kind, title, summary, tags, files, created_at, raw_json) "
+                "VALUES (?, ?, ?, ?, ?, ?, ?, ?)",
+                [
+                    (
+                        str(e.get("id", "")),
+                        str(e.get("kind", "")),
+                        str(e.get("title", "")),
+                        str(e.get("summary", "")),
+                        " ".join(e.get("tags", [])),
+                        " ".join(e.get("files", [])),
+                        str(e.get("created_at", "")),
+                        json.dumps(e, ensure_ascii=False),
+                    )
+                    for e in entries
+                ],
+            )
+            conn.commit()
+        return True
+    except sqlite3.OperationalError:
+        return False
+
+
+def _query_fts(json_path: Path, needle: str, kind: str | None, limit: int) -> list[dict[str, Any]] | None:
+    """Run BM25-ranked FTS5 query. Returns None if FTS5 is unavailable."""
+    db_path = _fts_db_path(json_path)
+    tokens = re.findall(r"[A-Za-z0-9_]+", needle)
+    if not tokens:
+        return None
+    fts_expr = " AND ".join(f'"{t}"*' for t in tokens)
+    try:
+        with sqlite3.connect(db_path) as conn:
+            sql = "SELECT raw_json FROM entries_fts WHERE entries_fts MATCH ?"
+            params: list[Any] = [fts_expr]
+            if kind is not None:
+                sql += " AND kind = ?"
+                params.append(kind)
+            sql += " ORDER BY bm25(entries_fts) LIMIT ?"
+            params.append(limit)
+            rows = conn.execute(sql, params).fetchall()
+            return [json.loads(r[0]) for r in rows]
+    except sqlite3.OperationalError:
+        return None
+
+
 def add_entry(
     path: Path,
     *,
@@ -140,6 +201,7 @@ def add_entry(
         store = load_store(path)
         store["entries"].append(entry)
         save_store_atomic(path, store)
+        _sync_fts_index(path, store["entries"])
     return entry
 
 
@@ -150,19 +212,29 @@ def query_entries(
     kind: str | None = None,
     limit: int = 10,
 ) -> list[dict[str, Any]]:
-    """Filter entries by optional kind and case-insensitive substring query, newest first."""
+    """Filter entries by optional kind and query (SQLite FTS5 when available), newest/best first."""
     if limit <= 0:
         raise ValueError("limit must be positive")
     if kind is not None and kind not in VALID_KINDS:
         raise ValueError(f"Invalid kind '{kind}': must be one of {', '.join(VALID_KINDS)}")
 
     entries = load_store(path)["entries"]
-    needle = q.strip().lower()
+    needle = q.strip()
+
+    if needle and entries:
+        db_path = _fts_db_path(path)
+        if not db_path.exists() or db_path.stat().st_mtime < path.stat().st_mtime:
+            _sync_fts_index(path, entries)
+        fts_hits = _query_fts(path, needle, kind, limit)
+        if fts_hits:
+            return fts_hits
+
+    needle_lower = needle.lower()
     matches: list[dict[str, Any]] = []
     for entry in reversed(entries):
         if kind is not None and entry.get("kind") != kind:
             continue
-        if needle:
+        if needle_lower:
             haystack = " ".join(
                 [
                     str(entry.get("title", "")),
@@ -171,7 +243,7 @@ def query_entries(
                     " ".join(entry.get("files", [])),
                 ]
             ).lower()
-            if needle not in haystack:
+            if needle_lower not in haystack:
                 continue
         matches.append(entry)
         if len(matches) >= limit:
@@ -180,7 +252,7 @@ def query_entries(
 
 
 def build_parser() -> argparse.ArgumentParser:
-    parser = argparse.ArgumentParser(description="Coding Brain persistent memory store")
+    parser = argparse.ArgumentParser(description="GenZ persistent memory store")
     sub = parser.add_subparsers(dest="command", required=True)
 
     p_add = sub.add_parser("add", help="Add a memory entry")
