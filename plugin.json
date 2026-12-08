@@ -1,8 +1,8 @@
 {
-  "name": "coding-brain",
-  "displayName": "Coding Brain",
+  "name": "genz",
+  "displayName": "GenZ",
   "version": "1.0.0",
-  "description": "Unified engineering brain for Antigravity: codebase impact analysis, persistent cross-session memory, multi-agent planning/coding/review pipelines, and full-stack architecture.",
+  "description": "GenZ unified engineering brain for Antigravity: codebase impact analysis, persistent cross-session memory, deep plan gates, and subagent workflows.",
   "logo": "assets/logo.svg",
   "author": {
     "name": "eistiakahmed",
@@ -10,7 +10,7 @@
   },
   "repository": {
     "type": "git",
-    "url": "https://github.com/eistiakahmed/coding-brain"
+    "url": "https://github.com/eistiakahmed/GenZ"
   },
   "suggestedPrompts": [
     "Analyze impact and plan a new feature using Coding Brain",

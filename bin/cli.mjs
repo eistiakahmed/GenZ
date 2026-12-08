@@ -34,10 +34,10 @@ function getHomeDir() {
 }
 
 function printUsage() {
-  console.log(`coding-brain - Unified engineering brain for AI coding agents
+  console.log(`genz - Unified engineering brain for AI coding agents
 
 Usage:
-  npx @eistiakahmed/coding-brain <command> [options]
+  npx -y github:eistiakahmed/GenZ <command> [options]
 
 Commands:
   install [target]   Install skills/plugin into agent config (default: all)
@@ -67,7 +67,7 @@ function installSkillsTo(destDir) {
 }
 
 function installAntigravity(home) {
-  const dest = path.join(home, ".gemini", "config", "plugins", "coding-brain");
+  const dest = path.join(home, ".gemini", "config", "plugins", "genz");
   // Avoid self-overwrite if already running directly from a symlinked plugin directory.
   if (fs.existsSync(dest) && fs.realpathSync(dest) === fs.realpathSync(REPO_DIR)) {
     console.log(`Antigravity plugin already linked -> ${dest}`);

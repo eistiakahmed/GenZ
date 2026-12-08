@@ -12,7 +12,7 @@ const CLI = path.resolve(__dirname, "..", "bin", "cli.mjs");
 test("CLI --help prints usage and exits 0", () => {
   const res = spawnSync("node", [CLI, "--help"], { encoding: "utf-8" });
   assert.equal(res.status, 0);
-  assert.match(res.stdout, /coding-brain - Unified engineering brain/);
+  assert.match(res.stdout, /genz - Unified engineering brain/);
 });
 
 test("CLI doctor reports Node.js and Python3", () => {
@@ -30,7 +30,7 @@ test("CLI install all copies plugin and skills into temp HOME", () => {
       env: { ...process.env, HOME: tmpHome },
     });
     assert.equal(res.status, 0, res.stderr);
-    assert.ok(fs.existsSync(path.join(tmpHome, ".gemini", "config", "plugins", "coding-brain", "plugin.json")));
+    assert.ok(fs.existsSync(path.join(tmpHome, ".gemini", "config", "plugins", "genz", "plugin.json")));
     assert.ok(fs.existsSync(path.join(tmpHome, ".claude", "skills", "coding-brain", "SKILL.md")));
     assert.ok(fs.existsSync(path.join(tmpHome, ".codex", "skills", "brain-memory", "SKILL.md")));
     assert.ok(fs.existsSync(path.join(tmpHome, ".agents", "skills", "brain-fullstack", "SKILL.md")));
