@@ -18,10 +18,11 @@ Use this skill for non-trivial feature builds, refactors, and debugging tasks.
    - Outline files to create/modify, data models, error boundaries, and verification commands.
    - Wait for user approval before editing code.
 4. **IMPLEMENT_AND_TEST**:
+   - Follow `ponytail` discipline: smallest complete change, zero speculative abstractions, reuse existing helpers.
    - For single-module work, implement directly with strict input validation and tests.
    - For multi-module work, invoke `brain-architect` / `brain-implementer` or run `workflows/coding_brain_pipeline.py` via `run_workflow`.
 5. **REVIEW_AND_VERIFY**:
    - Run tests/linters after the last edit.
-   - Use `brain-reviewer` for pre-landing security, edge-case, and diff-quality review.
+   - Use `brain-reviewer` alongside `ponytail-review` and `gstack` (`review`, `cso`, `qa`) for pre-landing security, edge-case, and diff-quality review.
 6. **CAPTURE_MEMORY**:
    - Persist durable decisions or non-obvious root causes using `brain-memory`.

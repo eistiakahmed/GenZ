@@ -17,3 +17,6 @@ Use this skill when designing or building full-stack features (API + DB + UI).
    - If installed, draw craft details from `uizze` (`ui-design`), `unslop`, or `interfaces-dev` (`better-layout`, `better-accessibility`, `better-ui`).
 3. **Database & Migrations**:
    - Every schema change must include explicit foreign keys, indices on filter/join columns, and `created_at`/`updated_at` timestamps. Flag destructive DDL before running.
+4. **Minimal Code & Verification**:
+   - Apply `ponytail` discipline to keep changes minimal and free of boilerplate.
+   - Route live QA, visual audit, and performance checks to `gstack` (`qa`, `design-review`, `benchmark`) when available.

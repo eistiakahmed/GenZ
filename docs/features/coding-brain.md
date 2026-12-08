@@ -21,8 +21,8 @@
 | `RECALL_MEMORY` | Load relevant project/global decisions & past bug root causes | `scripts/memory_store.py query` |
 | `IMPACT_ANALYSIS` | Map callers, dependents, and blast radius before editing | `gitnexus impact` or `rg` fallback |
 | `PLAN_AND_APPROVE` | Produce file-level architectural plan & await user approval | `brain-architect` / `coding-brain` skill |
-| `IMPLEMENT_AND_TEST` | Implement modular changes with strict validation & tests | `brain-implementer` / `workflows/coding_brain_pipeline.py` |
-| `REVIEW_AND_VERIFY` | Audit diff for security, edge cases, dead code & test pass | `brain-reviewer` |
+| `IMPLEMENT_AND_TEST` | Implement modular changes with strict validation, `ponytail` minimal diffs & tests | `brain-implementer` / `workflows/coding_brain_pipeline.py` |
+| `REVIEW_AND_VERIFY` | Audit diff for security, edge cases, dead code & test pass (`gstack` + `ponytail`) | `brain-reviewer` |
 | `CAPTURE_MEMORY` | Record durable decisions, patterns, or bugfixes | `scripts/memory_store.py add` |
 
 ---
