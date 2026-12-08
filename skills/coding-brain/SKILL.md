@@ -14,16 +14,16 @@ Use this skill for non-trivial feature builds, refactors, and debugging tasks.
 2. **IMPACT_ANALYSIS**:
    - If the workspace has a `.gitnexus` index, run `gitnexus impact <symbol>` or `gitnexus detect-changes`.
    - Otherwise, run `rg -n "<symbol>"` to locate all callers, tests, and config references.
-3. **PLAN_AND_APPROVE**:
-   - Outline files to create/modify, data models, error boundaries, and verification commands.
-   - Wait for user approval before editing code.
-4. **IMPLEMENT_AND_TEST**:
-   - Follow `ponytail` discipline: smallest complete change, zero speculative abstractions, reuse existing helpers.
-   - For single-module work, implement directly with strict input validation and tests.
-   - For multi-module work, invoke `brain-architect` / `brain-implementer` or run `workflows/coding_brain_pipeline.py` via `run_workflow`.
-5. **REVIEW_AND_VERIFY**:
+3. **PLAN_AND_APPROVE (Hard Gate)**:
+   - Dispatch `brain-architect` (read-only) if deep multi-file research is needed.
+   - Present a deep architectural plan: exact files to create/modify, data models, API contracts, blast radius, error boundaries, and verification commands.
+   - **STOP and wait for explicit user approval** before any code or file edits.
+4. **IMPLEMENT_AND_TEST (Subagent Execution)**:
+   - Delegate all code and test implementation to subagents (`brain-implementer` via `invoke_subagent`, or parallel fan-out via `workflows/coding_brain_pipeline.py` with `run_workflow`).
+   - Enforce `ponytail` discipline: smallest complete change, zero speculative abstractions, reuse existing helpers.
+5. **REVIEW_AND_VERIFY (Subagent Audit)**:
    - Run tests/linters after the last edit.
-   - Use `brain-reviewer` alongside `ponytail-review` and `gstack` (`review`, `cso`, `qa`) for pre-landing security, edge-case, and diff-quality review.
+   - Dispatch `brain-reviewer` alongside `ponytail-review` and `gstack` (`review`, `cso`, `qa`) for pre-landing security, edge-case, and diff-quality review.
 6. **CAPTURE_MEMORY**:
    - Persist durable decisions or non-obvious root causes using `brain-memory`.
 

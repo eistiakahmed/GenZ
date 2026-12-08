@@ -4,7 +4,8 @@ This project follows **Coding Brain** engineering standards across all coding ag
 
 1. **Recall Before Reinventing**: Query `python3 scripts/memory_store.py query` for prior architectural decisions or bug root causes on the modules you touch.
 2. **Impact Before Editing**: Trace callers, tests, and dependents before modifying shared interfaces (`gitnexus impact` if indexed, otherwise `rg`).
-3. **Plan Before Coding**: Present a clear architectural plan (files, contracts, edge cases) and get user approval before writing production code.
+3. **Deep Plan Before Coding (Hard Gate)**: NEVER create, edit, or delete files before presenting a deep architectural plan (files affected, data models, API contracts, blast radius, error boundaries, and verification commands) and receiving **explicit user approval**.
+4. **Subagent-Only Execution**: Once approved, delegate all research/impact (`brain-architect`), implementation/tests (`brain-implementer`), and review (`brain-reviewer`) to subagents (in parallel for independent modules) rather than doing heavy execution in the main context.
 4. **Smallest Complete Change**: Avoid speculative abstractions, dead code, or duplicate logic; keep diffs minimal and strictly typed/validated at boundaries.
 5. **Verify After Last Edit**: Run relevant tests/linters after the final edit; never claim completion from stale results.
 6. **Capture Durable Learnings**: Record non-obvious bug root causes or architectural decisions via `python3 scripts/memory_store.py add` at task completion.
