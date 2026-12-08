@@ -15,15 +15,15 @@ Use this skill for non-trivial feature builds, refactors, and debugging tasks.
    - If the workspace has a `.gitnexus` index, run `gitnexus impact <symbol>` or `gitnexus detect-changes`.
    - Otherwise, run `rg -n "<symbol>"` to locate all callers, tests, and config references.
 3. **PLAN_AND_APPROVE (Hard Gate)**:
-   - Dispatch `brain-architect` (read-only) if deep multi-file research is needed.
+   - Dispatch a read-only `Brain Architect` subagent (`TypeName: "research"` with `agents/brain-architect.md` role) if deep multi-file research is needed.
    - Present a deep architectural plan: exact files to create/modify, data models, API contracts, blast radius, error boundaries, and verification commands.
    - **STOP and wait for explicit user approval** before any code or file edits.
 4. **IMPLEMENT_AND_TEST (Subagent Execution)**:
-   - Delegate all code and test implementation to subagents (`brain-implementer` via `invoke_subagent`, or parallel fan-out via `workflows/coding_brain_pipeline.py` with `run_workflow`).
+   - Delegate all code and test implementation to subagents (`TypeName: "self"` with `agents/brain-implementer.md` role via `invoke_subagent`, or parallel fan-out via `workflows/coding_brain_pipeline.py` with `run_workflow`).
    - Enforce `ponytail` discipline: smallest complete change, zero speculative abstractions, reuse existing helpers.
 5. **REVIEW_AND_VERIFY (Subagent Audit)**:
    - Run tests/linters after the last edit.
-   - Dispatch `brain-reviewer` alongside `ponytail-review` and `gstack` (`review`, `cso`, `qa`) for pre-landing security, edge-case, and diff-quality review.
+   - Dispatch a read-only `Brain Reviewer` subagent (`TypeName: "research"` with `agents/brain-reviewer.md` role) alongside `ponytail-review` and `gstack` (`review`, `cso`, `qa`) for pre-landing security, edge-case, and diff-quality review.
 6. **CAPTURE_MEMORY**:
    - Persist durable decisions or non-obvious root causes using `brain-memory`.
 

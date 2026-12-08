@@ -155,6 +155,14 @@ function runDoctor() {
   for (const [label, dir] of dirs) {
     console.log(`  ${label}: ${fs.existsSync(dir) ? "found" : "not found"} (${dir})`);
   }
+
+  const pluginsDir = path.join(home, ".gemini", "config", "plugins");
+  const companions = ["gitnexus", "ponytail", "gstack", "ecc-fullstack-kit", "uizze", "gsd-core"];
+  console.log("  Optional Companion Plugins:");
+  for (const name of companions) {
+    const present = fs.existsSync(path.join(pluginsDir, name));
+    console.log(`    - ${name}: ${present ? "installed" : "not installed (using built-in fallback)"}`);
+  }
 }
 
 const args = process.argv.slice(2);

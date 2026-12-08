@@ -9,7 +9,7 @@ usage() {
 Usage: $(basename "$0") [antigravity|claude|codex|cursor|agents|all]
 
 Installs Coding Brain skills/rules into the selected agent config directory:
-  antigravity  Symlink plugin to ~/.gemini/config/plugins/coding-brain
+  antigravity  Symlink plugin to ~/.gemini/config/plugins/genz
   agents       Symlink skills to ~/.agents/skills/ (cross-agent standard)
   claude       Symlink skills to ~/.claude/skills/
   codex        Symlink skills to ~/.codex/skills/
@@ -32,8 +32,8 @@ link_skills() {
 
 install_antigravity() {
   mkdir -p "$HOME/.gemini/config/plugins"
-  ln -sfn "$REPO_DIR" "$HOME/.gemini/config/plugins/coding-brain"
-  echo "Linked Antigravity plugin -> $HOME/.gemini/config/plugins/coding-brain"
+  ln -sfn "$REPO_DIR" "$HOME/.gemini/config/plugins/genz"
+  echo "Linked Antigravity plugin -> $HOME/.gemini/config/plugins/genz"
 }
 
 install_agents() {
