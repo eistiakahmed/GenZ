@@ -129,24 +129,7 @@ cd ~/.gemini/antigravity/scratch/coding-brain
 ./scripts/install.sh all
 ```
 
-### Universal MCP Server Setup (`npx` or `scripts/mcp_server.py`)
-
-Any MCP-compatible agent (Antigravity, Claude Code, Cursor, Codex, Windsurf) can call `brain_memory_add`, `brain_memory_query`, and `brain_memory_list` natively over `stdio`:
-
-```json
-{
-  "mcpServers": {
-    "coding-brain-memory": {
-      "command": "npx",
-      "args": ["-y", "github:eistiakahmed/coding-brain", "mcp"]
-    }
-  }
-}
-```
-
-Or run `scripts/mcp_server.py` directly via [`mcp_config.json`](mcp_config.json).
-
-> **Project-level instructions**: Root [`AGENTS.md`](AGENTS.md) (Codex / Gemini CLI / Antigravity) and [`CLAUDE.md`](CLAUDE.md) (Claude Code) are included so any agent opening this repo picks up the rules automatically.
+> **Project-level instructions**: Root [`AGENTS.md`](AGENTS.md) (Codex / Gemini CLI / Antigravity) and [`CLAUDE.md`](CLAUDE.md) (Claude Code) are included so any agent opening this repo picks up the rules and skills automatically—no MCP server required.
 
 ### Prerequisites & Graceful Degradation
 

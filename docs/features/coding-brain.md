@@ -62,8 +62,7 @@ File location:
 
 - **Instruction Entrypoints**: `AGENTS.md` (universal), `CLAUDE.md` (Claude Code), `.cursor/rules/coding-brain.mdc` (Cursor), `rules/AGENTS.md` (Antigravity plugin).
 - **Installer**: `scripts/install.sh` links skills/plugins into `~/.gemini/config/plugins/`, `~/.agents/skills/`, `~/.claude/skills/`, `~/.codex/skills/`, or `.cursor/rules/`.
-- **Stdio MCP Server**: `scripts/mcp_server.py` implements JSON-RPC 2.0 (`initialize`, `tools/list`, `tools/call`) exposing `brain_memory_add`, `brain_memory_query`, and `brain_memory_list` for any MCP client.
-- **NPX Package (`@eistiakahmed/coding-brain`)**: `package.json` + `bin/cli.mjs` provide zero-dependency `install`, `mcp`, `memory`, and `doctor` subcommands via `npx`. Copies files on `install` so ephemeral `npx` cache cleanups never leave broken symlinks.
+- **NPX Package (`@eistiakahmed/coding-brain`)**: `package.json` + `bin/cli.mjs` provide zero-dependency `install`, `memory`, and `doctor` subcommands via `npx`. Copies files on `install` so ephemeral `npx` cache cleanups never leave broken symlinks (pure skills + CLI, no MCP server required).
 
 - **Zero-dependency Python stdlib for `memory_store.py`**: Chosen over SQLite/external vector DBs so the plugin works out-of-the-box on any machine without `pip install`. Can be upgraded to SQLite FTS5 later behind the same CLI contract.
 - **Symlinked Plugin Source**: Keeping the repo in `~/.gemini/antigravity/scratch/coding-brain` and symlinking to `~/.gemini/config/plugins/coding-brain` allows clean Git version control and live Antigravity loading simultaneously.

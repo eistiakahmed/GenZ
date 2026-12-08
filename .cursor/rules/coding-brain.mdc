@@ -5,8 +5,8 @@ alwaysApply: true
 
 # Coding Brain Rules
 
-1. **Recall Memory First**: Query `brain_memory_query` (MCP) or `python3 scripts/memory_store.py query` before changing existing modules.
+1. **Recall Memory First**: Query `python3 scripts/memory_store.py query` before changing existing modules.
 2. **Impact Analysis**: Trace callers and tests (`gitnexus impact` or `rg`) before editing shared interfaces.
 3. **Plan Before Coding**: Outline files, contracts, and edge cases before editing production code.
 4. **Minimal, Tested Diffs**: Keep changes small, typed, and verified after the last edit.
-5. **Capture Learnings**: Record durable decisions and bug root causes via `brain_memory_add` or `scripts/memory_store.py add`.
+5. **Capture Learnings**: Record durable decisions and bug root causes via `python3 scripts/memory_store.py add`.

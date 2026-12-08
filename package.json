@@ -1,7 +1,7 @@
 {
   "name": "@eistiakahmed/coding-brain",
   "version": "1.0.0",
-  "description": "Unified engineering brain plugin & MCP server for Antigravity, Claude Code, Codex, Cursor, and Windsurf.",
+  "description": "Unified engineering brain skill & plugin bundle for Antigravity, Claude Code, Codex, and Cursor.",
   "type": "module",
   "license": "MIT",
   "author": "eistiakahmed <https://github.com/eistiakahmed>",
@@ -21,10 +21,9 @@
     "claude-code",
     "codex",
     "cursor",
-    "mcp",
+    "skills",
     "ai-agents",
-    "coding-agent",
-    "skills"
+    "coding-agent"
   ],
   "files": [
     "bin/",
@@ -37,7 +36,6 @@
     "docs/",
     ".cursor/",
     "plugin.json",
-    "mcp_config.json",
     "AGENTS.md",
     "CLAUDE.md",
     "README.md",

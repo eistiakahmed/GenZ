@@ -20,7 +20,6 @@ const PLUGIN_ITEMS = [
   "README.md",
   "AGENTS.md",
   "CLAUDE.md",
-  "mcp_config.json",
   "assets",
   "docs",
   "rules",
@@ -43,7 +42,6 @@ Usage:
 Commands:
   install [target]   Install skills/plugin into agent config (default: all)
                      Targets: ${VALID_TARGETS.join(" | ")}
-  mcp                Start the stdio MCP memory server (scripts/mcp_server.py)
   memory <args...>   Run persistent memory CLI (add | query | list)
   doctor             Check Node, Python 3, gitnexus, and agent directories
   help               Show this help message
@@ -169,8 +167,6 @@ if (!cmd || cmd === "-h" || cmd === "--help" || cmd === "help") {
 
 if (cmd === "install") {
   runInstall(args[1] || "all");
-} else if (cmd === "mcp") {
-  runPythonScript(path.join("scripts", "mcp_server.py"), args.slice(1));
 } else if (cmd === "memory") {
   runPythonScript(path.join("scripts", "memory_store.py"), args.slice(1));
 } else if (cmd === "doctor") {
