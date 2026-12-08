@@ -15,7 +15,7 @@ import memory_store  # noqa: E402
 class TestMemoryStore(unittest.TestCase):
     def setUp(self) -> None:
         self.tmp = tempfile.TemporaryDirectory()
-        self.store_path = Path(self.tmp.name) / ".coding-brain" / "memory.json"
+        self.store_path = Path(self.tmp.name) / ".genz" / "memory.json"
 
     def tearDown(self) -> None:
         self.tmp.cleanup()
@@ -92,6 +92,33 @@ class TestMemoryStore(unittest.TestCase):
         self.assertEqual(errors, [])
         entries = memory_store.query_entries(self.store_path, limit=20)
         self.assertEqual(len(entries), 10)
+
+    def test_windows_msvcrt_lock_fallback(self) -> None:
+        calls: list[int] = []
+
+        class FakeMsvcrt:
+            LK_LOCK = 1
+            LK_UNLCK = 2
+
+            @staticmethod
+            def locking(_fd: int, mode: int, _nbytes: int) -> None:
+                calls.append(mode)
+
+        orig_fcntl, orig_msvcrt = memory_store.fcntl, memory_store.msvcrt
+        try:
+            memory_store.fcntl = None
+            memory_store.msvcrt = FakeMsvcrt  # type: ignore[assignment]
+            memory_store.add_entry(
+                self.store_path,
+                kind="decision",
+                title="Windows lock test",
+                summary="Verifies msvcrt.locking fallback acquires and releases.",
+            )
+        finally:
+            memory_store.fcntl = orig_fcntl
+            memory_store.msvcrt = orig_msvcrt
+
+        self.assertEqual(calls, [FakeMsvcrt.LK_LOCK, FakeMsvcrt.LK_UNLCK])
 
 
 if __name__ == "__main__":

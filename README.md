@@ -25,6 +25,9 @@ npx -y github:eistiakahmed/GenZ install cursor
 # Check environment & installed agent directories
 npx -y github:eistiakahmed/GenZ doctor
 
+# Check & auto-install supported companion tools (gitnexus)
+npx -y github:eistiakahmed/GenZ setup
+
 # Persistent cross-session memory
 npx -y github:eistiakahmed/GenZ memory add --kind decision --title "..." --summary "..."
 npx -y github:eistiakahmed/GenZ memory query --q "..."

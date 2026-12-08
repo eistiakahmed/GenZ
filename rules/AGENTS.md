@@ -1,6 +1,6 @@
-# Coding Brain — Engineering Invariants
+# GenZ — Engineering Invariants
 
-While the `coding-brain` plugin is enabled, follow these invariants on non-trivial engineering tasks:
+While the `genz` plugin is enabled, follow these invariants on non-trivial engineering tasks:
 
 1. **Recall Before Reinventing**: Check project/global memory (`scripts/memory_store.py query`) for prior architectural decisions or bug root-causes on the modules you touch.
 2. **Impact Before Editing**: Trace callers, tests, and dependents before modifying shared interfaces (`gitnexus impact` if indexed, otherwise `rg`).

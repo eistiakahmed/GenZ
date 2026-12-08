@@ -42,6 +42,7 @@ Usage:
 Commands:
   install [target]   Install skills/plugin into agent config (default: all)
                      Targets: ${VALID_TARGETS.join(" | ")}
+  setup [--dry-run]  Check & auto-install supported companion tools (gitnexus)
   memory <args...>   Run persistent memory CLI (add | query | list)
   doctor             Check Node, Python 3, gitnexus, and agent directories
   help               Show this help message
@@ -85,9 +86,9 @@ function installAntigravity(home) {
 }
 
 function installCursor(cwd) {
-  const src = path.join(REPO_DIR, ".cursor", "rules", "coding-brain.mdc");
+  const src = path.join(REPO_DIR, ".cursor", "rules", "genz.mdc");
   const destDir = path.join(cwd, ".cursor", "rules");
-  const dest = path.join(destDir, "coding-brain.mdc");
+  const dest = path.join(destDir, "genz.mdc");
   fs.mkdirSync(destDir, { recursive: true });
   fs.copyFileSync(src, dest);
   console.log(`Installed Cursor rule -> ${dest}`);
@@ -165,6 +166,32 @@ function runDoctor() {
   }
 }
 
+function runSetup(extraArgs) {
+  const dryRun = extraArgs.includes("--dry-run");
+  const home = getHomeDir();
+  const pluginsDir = path.join(home, ".gemini", "config", "plugins");
+
+  const hasGitNexus = spawnSync("npx", ["--no-install", "gitnexus", "--version"], { encoding: "utf-8" }).status === 0;
+  if (hasGitNexus) {
+    console.log("gitnexus: already available");
+  } else if (dryRun) {
+    console.log("[dry-run] Would install gitnexus globally: npm install -g gitnexus");
+  } else {
+    console.log("Installing gitnexus globally via npm...");
+    const res = spawnSync("npm", ["install", "-g", "gitnexus"], { stdio: "inherit" });
+    if (res.status !== 0) {
+      console.error("Warning: failed to install gitnexus globally; GenZ will use rg fallback.");
+    }
+  }
+
+  const marketplaceCompanions = ["ponytail", "gstack", "ecc-fullstack-kit", "uizze", "gsd-core"];
+  console.log("Antigravity Marketplace companions:");
+  for (const name of marketplaceCompanions) {
+    const present = fs.existsSync(path.join(pluginsDir, name));
+    console.log(`  - ${name}: ${present ? "installed" : "install via Antigravity Plugins Marketplace (optional)"}`);
+  }
+}
+
 const args = process.argv.slice(2);
 const cmd = args[0];
 
@@ -175,6 +202,8 @@ if (!cmd || cmd === "-h" || cmd === "--help" || cmd === "help") {
 
 if (cmd === "install") {
   runInstall(args[1] || "all");
+} else if (cmd === "setup") {
+  runSetup(args.slice(1));
 } else if (cmd === "memory") {
   runPythonScript(path.join("scripts", "memory_store.py"), args.slice(1));
 } else if (cmd === "doctor") {

@@ -31,12 +31,18 @@ test("CLI install all copies plugin and skills into temp HOME", () => {
     });
     assert.equal(res.status, 0, res.stderr);
     assert.ok(fs.existsSync(path.join(tmpHome, ".gemini", "config", "plugins", "genz", "plugin.json")));
-    assert.ok(fs.existsSync(path.join(tmpHome, ".claude", "skills", "coding-brain", "SKILL.md")));
+    assert.ok(fs.existsSync(path.join(tmpHome, ".claude", "skills", "genz", "SKILL.md")));
     assert.ok(fs.existsSync(path.join(tmpHome, ".codex", "skills", "brain-memory", "SKILL.md")));
     assert.ok(fs.existsSync(path.join(tmpHome, ".agents", "skills", "brain-fullstack", "SKILL.md")));
   } finally {
     fs.rmSync(tmpHome, { recursive: true, force: true });
   }
+});
+
+test("CLI setup --dry-run reports companion status and exits 0", () => {
+  const res = spawnSync("node", [CLI, "setup", "--dry-run"], { encoding: "utf-8" });
+  assert.equal(res.status, 0, res.stderr);
+  assert.match(res.stdout, /Antigravity Marketplace companions:/);
 });
 
 test("CLI rejects unknown command and invalid install target", () => {

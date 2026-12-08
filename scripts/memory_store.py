@@ -36,10 +36,14 @@ MAX_TITLE_LEN = 120
 def resolve_store_path(scope: str, cwd: Path | None = None) -> Path:
     """Return the memory.json path for 'project' or 'global' scope."""
     if scope == "global":
-        return Path.home() / ".coding-brain" / "memory.json"
+        new_path = Path.home() / ".genz" / "memory.json"
+        legacy = Path.home() / ".coding-brain" / "memory.json"
+        return legacy if (not new_path.exists() and legacy.exists()) else new_path
     if scope == "project":
         base = cwd if cwd is not None else Path.cwd()
-        return base / ".coding-brain" / "memory.json"
+        new_path = base / ".genz" / "memory.json"
+        legacy = base / ".coding-brain" / "memory.json"
+        return legacy if (not new_path.exists() and legacy.exists()) else new_path
     raise ValueError(f"Invalid scope '{scope}': expected 'project' or 'global'")
 
 

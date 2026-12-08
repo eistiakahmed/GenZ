@@ -1,8 +1,8 @@
-# Coding Brain — Feature Specification
+# GenZ — Feature Specification
 
 ## 1. Overview
 
-`coding-brain` is an Antigravity plugin that unifies four core engineering pillars into a single, non-conflicting workflow:
+`genz` is an Antigravity plugin & cross-agent skill bundle that unifies four core engineering pillars into a single, non-conflicting workflow:
 1. **Codebase Intelligence & Impact Analysis**
 2. **Autonomous Plan → Implement → Test → Review Pipeline**
 3. **Persistent Cross-Session Memory**
@@ -20,8 +20,8 @@
 | :--- | :--- | :--- |
 | `RECALL_MEMORY` | Load relevant project/global decisions & past bug root causes | `scripts/memory_store.py query` |
 | `IMPACT_ANALYSIS` | Map callers, dependents, and blast radius before editing | `gitnexus impact` or `rg` fallback |
-| `PLAN_AND_APPROVE` | Produce file-level architectural plan & await user approval | `brain-architect` / `coding-brain` skill |
-| `IMPLEMENT_AND_TEST` | Implement modular changes with strict validation, `ponytail` minimal diffs & tests | `brain-implementer` / `workflows/coding_brain_pipeline.py` |
+| `PLAN_AND_APPROVE` | Produce file-level architectural plan & await user approval | `brain-architect` / `genz` skill |
+| `IMPLEMENT_AND_TEST` | Implement modular changes with strict validation, `ponytail` minimal diffs & tests | `brain-implementer` / `workflows/genz_pipeline.py` |
 | `REVIEW_AND_VERIFY` | Audit diff for security, edge cases, dead code & test pass (`gstack` + `ponytail`) | `brain-reviewer` |
 | `CAPTURE_MEMORY` | Record durable decisions, patterns, or bugfixes | `scripts/memory_store.py add` |
 
@@ -30,8 +30,8 @@
 ## 3. Memory Store Schema (`version: 1`)
 
 File location:
-- **Project scope** (default): `<cwd>/.coding-brain/memory.json`
-- **Global scope**: `~/.coding-brain/memory.json`
+- **Project scope** (default): `<cwd>/.genz/memory.json` (with legacy `.coding-brain/memory.json` fallback)
+- **Global scope**: `~/.genz/memory.json` (with legacy `~/.coding-brain/memory.json` fallback)
 
 ```json
 {
@@ -60,9 +60,9 @@ File location:
 
 ## 5. Universal Cross-Agent Support
 
-- **Instruction Entrypoints**: `AGENTS.md` (universal), `CLAUDE.md` (Claude Code), `.cursor/rules/coding-brain.mdc` (Cursor), `rules/AGENTS.md` (Antigravity plugin).
-- **Installer**: `scripts/install.sh` links skills/plugins into `~/.gemini/config/plugins/`, `~/.agents/skills/`, `~/.claude/skills/`, `~/.codex/skills/`, or `.cursor/rules/`.
-- **NPX Package (`@eistiakahmed/coding-brain`)**: `package.json` + `bin/cli.mjs` provide zero-dependency `install`, `memory`, and `doctor` subcommands via `npx`. Copies files on `install` so ephemeral `npx` cache cleanups never leave broken symlinks (pure skills + CLI, no MCP server required).
+- **Instruction Entrypoints**: `AGENTS.md` (universal), `CLAUDE.md` (Claude Code), `.cursor/rules/genz.mdc` (Cursor), `rules/AGENTS.md` (Antigravity plugin).
+- **Installer**: `scripts/install.sh` links skills/plugins into `~/.gemini/config/plugins/genz`, `~/.agents/skills/`, `~/.claude/skills/`, `~/.codex/skills/`, or `.cursor/rules/`.
+- **NPX Package (`@eistiakahmed/genz`)**: `package.json` + `bin/cli.mjs` provide zero-dependency `install`, `setup`, `memory`, and `doctor` subcommands via `npx`. Copies files on `install` so ephemeral `npx` cache cleanups never leave broken symlinks (pure skills + CLI, no MCP server required).
 
 - **Zero-dependency Python stdlib for `memory_store.py`**: Chosen over SQLite/external vector DBs so the plugin works out-of-the-box on any machine without `pip install`. Can be upgraded to SQLite FTS5 later behind the same CLI contract.
 - **Symlinked Plugin Source**: Keeping the repo in `~/.gemini/antigravity/scratch/coding-brain` and symlinking to `~/.gemini/config/plugins/coding-brain` allows clean Git version control and live Antigravity loading simultaneously.

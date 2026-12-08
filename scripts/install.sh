@@ -13,7 +13,7 @@ Installs Coding Brain skills/rules into the selected agent config directory:
   agents       Symlink skills to ~/.agents/skills/ (cross-agent standard)
   claude       Symlink skills to ~/.claude/skills/
   codex        Symlink skills to ~/.codex/skills/
-  cursor       Copy .cursor/rules/coding-brain.mdc into current workspace (.cursor/rules/)
+  cursor       Copy .cursor/rules/genz.mdc into current workspace (.cursor/rules/)
   all          Install antigravity, agents, claude, and codex targets (default)
 EOF
 }
@@ -51,8 +51,8 @@ install_codex() {
 install_cursor() {
   local dest="$PWD/.cursor/rules"
   mkdir -p "$dest"
-  cp "$REPO_DIR/.cursor/rules/coding-brain.mdc" "$dest/coding-brain.mdc"
-  echo "Copied Cursor rule -> $dest/coding-brain.mdc"
+  cp "$REPO_DIR/.cursor/rules/genz.mdc" "$dest/genz.mdc"
+  echo "Copied Cursor rule -> $dest/genz.mdc"
 }
 
 case "$TARGET" in

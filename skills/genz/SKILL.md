@@ -1,16 +1,16 @@
 ---
-name: coding-brain
-description: Primary Coding Brain orchestrator: coordinates memory recall, codebase impact analysis, architectural planning, multi-agent execution, verification, and memory capture.
+name: genz
+description: Primary GenZ orchestrator: coordinates memory recall, codebase impact analysis, deep architectural planning, user approval gates, subagent execution, verification, and memory capture.
 ---
 
-# Coding Brain Orchestrator
+# GenZ Orchestrator
 
 Use this skill for non-trivial feature builds, refactors, and debugging tasks.
 
 ## Pipeline
 
 1. **RECALL_MEMORY**:
-   - Run `python3 ~/.gemini/config/plugins/coding-brain/scripts/memory_store.py query --q "<topic-or-module>" --limit 5` to surface past decisions, patterns, and bugfixes.
+   - Run `python3 ~/.gemini/config/plugins/genz/scripts/memory_store.py query --q "<topic-or-module>" --limit 5` to surface past decisions, patterns, and bugfixes.
 2. **IMPACT_ANALYSIS**:
    - If the workspace has a `.gitnexus` index, run `gitnexus impact <symbol>` or `gitnexus detect-changes`.
    - Otherwise, run `rg -n "<symbol>"` to locate all callers, tests, and config references.
@@ -19,7 +19,7 @@ Use this skill for non-trivial feature builds, refactors, and debugging tasks.
    - Present a deep architectural plan: exact files to create/modify, data models, API contracts, blast radius, error boundaries, and verification commands.
    - **STOP and wait for explicit user approval** before any code or file edits.
 4. **IMPLEMENT_AND_TEST (Subagent Execution)**:
-   - Delegate all code and test implementation to subagents (`TypeName: "self"` with `agents/brain-implementer.md` role via `invoke_subagent`, or parallel fan-out via `workflows/coding_brain_pipeline.py` with `run_workflow`).
+   - Delegate all code and test implementation to subagents (`TypeName: "self"` with `agents/brain-implementer.md` role via `invoke_subagent`, or parallel fan-out via `workflows/genz_pipeline.py` with `run_workflow`).
    - Enforce `ponytail` discipline: smallest complete change, zero speculative abstractions, reuse existing helpers.
 5. **REVIEW_AND_VERIFY (Subagent Audit)**:
    - Run tests/linters after the last edit.

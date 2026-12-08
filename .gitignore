@@ -1,6 +1,7 @@
 __pycache__/
 *.py[cod]
 *.pyo
+.genz/
 .coding-brain/
 .DS_Store
 .env

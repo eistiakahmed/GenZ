@@ -9,15 +9,15 @@ Store and retrieve durable engineering knowledge across sessions using `scripts/
 
 ## Commands
 
-Resolve the script path at `~/.gemini/config/plugins/coding-brain/scripts/memory_store.py`:
+Resolve the script path at `~/.gemini/config/plugins/genz/scripts/memory_store.py`:
 
 - **Recall before starting**:
   ```bash
-  python3 ~/.gemini/config/plugins/coding-brain/scripts/memory_store.py query --q "<keyword>" --limit 10
+  python3 ~/.gemini/config/plugins/genz/scripts/memory_store.py query --q "<keyword>" --limit 10
   ```
 - **Record a decision, bugfix, pattern, or architecture note**:
   ```bash
-  python3 ~/.gemini/config/plugins/coding-brain/scripts/memory_store.py add \
+  python3 ~/.gemini/config/plugins/genz/scripts/memory_store.py add \
     --kind decision \
     --title "Short descriptive title" \
     --summary "Why this choice was made, tradeoffs, or root cause." \
@@ -26,9 +26,9 @@ Resolve the script path at `~/.gemini/config/plugins/coding-brain/scripts/memory
   ```
 - **List all entries**:
   ```bash
-  python3 ~/.gemini/config/plugins/coding-brain/scripts/memory_store.py list --scope project
+  python3 ~/.gemini/config/plugins/genz/scripts/memory_store.py list --scope project
   ```
 
 ## Guidelines
 - Only store **durable** facts (architectural tradeoffs, non-obvious bug root causes, repo-specific conventions). Never store secrets, credentials, or transient task chatter.
-- Use `--scope global` for cross-project preferences; default `--scope project` writes to `<cwd>/.coding-brain/memory.json`.
+- Use `--scope global` for cross-project preferences; default `--scope project` writes to `<cwd>/.genz/memory.json`.
