@@ -1,0 +1,10 @@
+{
+  "mcpServers": {
+    "coding-brain-memory": {
+      "command": "python3",
+      "args": [
+        "${HOME}/.gemini/antigravity/scratch/coding-brain/scripts/mcp_server.py"
+      ]
+    }
+  }
+}

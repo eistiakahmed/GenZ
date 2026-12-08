@@ -14,7 +14,9 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
-      - name: Validate plugin.json
-        run: jq empty plugin.json
+      - name: Validate JSON configs
+        run: jq empty plugin.json && jq empty mcp_config.json
+      - name: Syntax-check installer
+        run: bash -n scripts/install.sh
       - name: Run unit tests
         run: python3 -m unittest discover -s tests -p "test_*.py" -v

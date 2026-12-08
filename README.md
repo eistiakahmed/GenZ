@@ -97,16 +97,48 @@ coding-brain/
 
 ---
 
-## Installation (Antigravity)
+## Installation (Multi-Agent: Antigravity, Claude Code, Codex, Cursor, Windsurf)
 
-Clone the repository and symlink it into Antigravity's plugin directory:
+Clone once:
 
 ```bash
 git clone https://github.com/eistiakahmed/coding-brain.git ~/.gemini/antigravity/scratch/coding-brain
-ln -sfn ~/.gemini/antigravity/scratch/coding-brain ~/.gemini/config/plugins/coding-brain
+cd ~/.gemini/antigravity/scratch/coding-brain
+chmod +x scripts/install.sh scripts/mcp_server.py
 ```
 
-Antigravity automatically discovers and loads the plugin on your next turn. You can also toggle it on/off in Antigravity's **Customizations / Plugins** UI.
+Then run the universal installer for your agent(s):
+
+```bash
+# Install for Antigravity, ~/.agents/skills, Claude Code, and Codex at once
+./scripts/install.sh all
+
+# Or target a single agent:
+./scripts/install.sh antigravity   # Symlinks plugin -> ~/.gemini/config/plugins/coding-brain
+./scripts/install.sh claude        # Symlinks skills -> ~/.claude/skills/
+./scripts/install.sh codex         # Symlinks skills -> ~/.codex/skills/
+./scripts/install.sh agents        # Symlinks skills -> ~/.agents/skills/
+./scripts/install.sh cursor        # Copies .cursor/rules/coding-brain.mdc into current repo
+```
+
+### Universal MCP Server Setup (`scripts/mcp_server.py`)
+
+Any MCP-compatible agent (Antigravity, Claude Code, Cursor, Codex, Windsurf) can call `brain_memory_add`, `brain_memory_query`, and `brain_memory_list` natively over `stdio` using [`mcp_config.json`](mcp_config.json):
+
+```json
+{
+  "mcpServers": {
+    "coding-brain-memory": {
+      "command": "python3",
+      "args": [
+        "/home/YOUR_USER/.gemini/antigravity/scratch/coding-brain/scripts/mcp_server.py"
+      ]
+    }
+  }
+}
+```
+
+> **Project-level instructions**: Root [`AGENTS.md`](AGENTS.md) (Codex / Gemini CLI / Antigravity) and [`CLAUDE.md`](CLAUDE.md) (Claude Code) are included so any agent opening this repo picks up the rules automatically.
 
 ### Prerequisites & Graceful Degradation
 
