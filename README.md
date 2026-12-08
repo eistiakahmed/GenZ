@@ -95,6 +95,7 @@ GenZ/
 ├── workflows/
 │   └── genz_pipeline.py           # Multi-agent run_workflow pipeline
 ├── docs/
+│   ├── DOCUMENTATION_STANDARD.md    # Pre-work, post-work, issue & legacy documentation standard
 │   ├── INSTALLED_SKILLS_INDEX.md  # Full installed skills & plugins index
 │   └── features/genz.md           # Feature specification & schemas
 ├── tests/                         # Node CLI & Python unit tests

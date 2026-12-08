@@ -9,8 +9,8 @@ Use this skill for non-trivial feature builds, refactors, and debugging tasks.
 
 ## Pipeline
 
-1. **RECALL_MEMORY**:
-   - Run `python3 ~/.gemini/config/plugins/genz/scripts/memory_store.py query --q "<topic-or-module>" --limit 5` to surface past decisions, patterns, and bugfixes.
+1. **RECALL_MEMORY & READ_DOCS**:
+   - Run `python3 ~/.gemini/config/plugins/genz/scripts/memory_store.py query --q "<topic-or-module>" --limit 5` and read any existing `docs/features/`, `docs/legacy/`, or `docs/issues/` files for the target area.
 2. **IMPACT_ANALYSIS**:
    - If the workspace has a `.gitnexus` index, run `gitnexus impact <symbol>` or `gitnexus detect-changes`.
    - Otherwise, run `rg -n "<symbol>"` to locate all callers, tests, and config references.
@@ -25,8 +25,8 @@ Use this skill for non-trivial feature builds, refactors, and debugging tasks.
 5. **REVIEW_AND_VERIFY (Subagent Audit)**:
    - Run tests/linters after the last edit.
    - Dispatch a read-only `Brain Reviewer` subagent (`TypeName: "research"` with `agents/brain-reviewer.md` role) alongside `ponytail-review` and `gstack` (`review`, `cso`, `qa`) for pre-landing security, edge-case, and diff-quality review.
-6. **CAPTURE_MEMORY**:
-   - Persist durable decisions or non-obvious root causes using `brain-memory`.
+6. **CAPTURE_MEMORY & SYNC_DOCS**:
+   - Update `docs/features/<feature>.md` (or `docs/issues/` / `docs/legacy/` per `docs/DOCUMENTATION_STANDARD.md`) with final paths, test evidence, and future notes, and persist durable learnings using `brain-memory`.
 
 ## 10-Subagent Engineering Team (`agents/`)
 Dispatch the matching role via `invoke_subagent` (`TypeName: "research"` for read-only roles, `TypeName: "self"` for implementation/test/fix roles):
