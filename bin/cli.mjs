@@ -25,6 +25,7 @@ const PLUGIN_ITEMS = [
   "docs",
   "rules",
   "skills",
+  "references",
   "agents",
   "scripts",
   "workflows",

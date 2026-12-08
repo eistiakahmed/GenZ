@@ -1,0 +1,44 @@
+import assert from "node:assert/strict";
+import fs from "node:fs";
+import path from "node:path";
+import test from "node:test";
+import { fileURLToPath } from "node:url";
+
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
+const REPO = path.resolve(__dirname, "..");
+
+const EXPECTED_SKILLS = [
+  "genz",
+  "brain-design",
+  "brain-architect-system",
+  "brain-memory",
+  "brain-fullstack",
+];
+
+const EXPECTED_STACKS = [
+  "mern-nextjs.md",
+  "python-ai.md",
+  "flutter-mobile.md",
+  "laravel-dotnet-rust.md",
+  "devops-saas.md",
+];
+
+test("All GenZ skills exist with valid YAML frontmatter", () => {
+  for (const name of EXPECTED_SKILLS) {
+    const file = path.join(REPO, "skills", name, "SKILL.md");
+    assert.ok(fs.existsSync(file), `Missing ${file}`);
+    const content = fs.readFileSync(file, "utf-8");
+    assert.match(content, /^---\r?\nname:\s*\S+/m, `Missing frontmatter name in ${name}`);
+    assert.match(content, /^description:\s*.+/m, `Missing frontmatter description in ${name}`);
+  }
+});
+
+test("All progressive-disclosure stack playbooks exist and are routed in genz/SKILL.md", () => {
+  const router = fs.readFileSync(path.join(REPO, "skills", "genz", "SKILL.md"), "utf-8");
+  for (const stackFile of EXPECTED_STACKS) {
+    const fullPath = path.join(REPO, "references", "stacks", stackFile);
+    assert.ok(fs.existsSync(fullPath), `Missing stack playbook ${stackFile}`);
+    assert.ok(fs.readFileSync(fullPath, "utf-8").trim().length > 50, `Empty playbook ${stackFile}`);
+    assert.ok(router.includes(`references/stacks/${stackFile}`), `Router missing ${stackFile}`);
+  }
+});

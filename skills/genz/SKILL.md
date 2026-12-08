@@ -34,10 +34,14 @@ The user does **not** need to type `/skill-name`. Automatically infer the requir
 | Domain | Installed Plugin / Skill to Delegate To |
 | :--- | :--- |
 | **Workflow & Milestone Planning** | `gsd-core` (`gsd-spec-phase`, `gsd-plan-phase`, `gsd-execute-phase`), `superpowers` (`brainstorming`, `writing-plans`, `subagent-driven-development`), `gstack` (`office-hours`, `plan-eng-review`, `autoplan`) |
+| **System Design & Business Solutions** | `brain-architect-system`, `references/stacks/devops-saas.md`, `notion` (if connected) |
+| **Figma / UI-First Design** | `brain-design`, `uizze` (`ui-design`, `image-to-ui`, `anti-ui-slop`), `unslop`, `impeccable`, `ui-ux-pro-max`, `shadcn-ui`, `interfaces-dev` |
 | **Codebase Graph & Impact** | `gitnexus` (`gitnexus-exploring`, `gitnexus-impact-analysis`, `gitnexus-debugging`, `gitnexus-taint-analysis`, `gitnexus-refactoring`) |
-| **Backend, APIs, DB & DevOps** | `ecc-fullstack-kit` (`api-design`, `backend-patterns`, `fastapi-patterns`, `nestjs-patterns`, `nextjs-turbopack`, `postgres-patterns`, `prisma-patterns`, `redis-patterns`, `hexagonal-architecture`, `docker-patterns`, `deployment-patterns`) |
-| **Mobile (Flutter / React Native / Swift)** | `ecc-fullstack-kit` (`dart-flutter-patterns`, `flutter-dart-code-review`, `react-native-patterns`), `emilkowalski-design` (`animate-expo`, `mobile-native`, `write-swift`) |
-| **UI/UX Craft & Anti-Slop** | `uizze` (`ui-design`, `image-to-ui`, `anti-ui-slop`), `unslop`, `taste-skill` (`design-taste-frontend`), `oil-ui`, `interfaces-dev` (`better-layout`, `better-accessibility`, `better-colors`, `better-typography`, `better-ui`), `shadcn-ui`, `ui-ux-pro-max`, `designer-skills` |
+| **MERN / Next.js / TypeScript** | `references/stacks/mern-nextjs.md`, `ecc-fullstack-kit` (`nextjs-turbopack`, `react-patterns`, `nestjs-patterns`, `prisma-patterns`, `postgres-patterns`) |
+| **Python / FastAPI / AI & LLM** | `references/stacks/python-ai.md`, `ecc-fullstack-kit` (`fastapi-patterns`, `python-patterns`, `python-testing`), `data-agent-kit-plugin` (`ml-best-practices`) |
+| **Laravel, .NET & Rust** | `references/stacks/laravel-dotnet-rust.md` |
+| **Mobile (Flutter / React Native / Swift)** | `references/stacks/flutter-mobile.md`, `ecc-fullstack-kit` (`dart-flutter-patterns`, `flutter-dart-code-review`, `react-native-patterns`), `emilkowalski-design` (`animate-expo`, `mobile-native`, `write-swift`) |
+| **DevOps, Cloud & SaaS** | `references/stacks/devops-saas.md`, `ecc-fullstack-kit` (`docker-patterns`, `deployment-patterns`, `redis-patterns`) |
 | **Motion, Visuals & Demos** | `emilkowalski-design` (`animate`, `choreograph`, `gestures`, `animation-performance`), `dimensional-drawing`, `stageshow`, `tastemaker`, `anthropic-design-visual` (`canvas-design`, `algorithmic-art`, `theme-factory`) |
 | **Testing, Browser QA & Debugging** | `superpowers` (`systematic-debugging`, `test-driven-development`), `anthropic-skills-kit` (`webapp-testing`), `chrome-devtools-plugin` (`chrome-devtools`, `debug-optimize-lcp`, `memory-leak-debugging`, `a11y-debugging`), `gstack` (`qa`, `investigate`, `benchmark`) |
 | **Minimal Diffs, Security & Shipping** | `ponytail` (`ponytail`, `ponytail-review`, `ponytail-audit`), `security-audit-skill` (`security-audit`), `gstack` (`cso`, `review`, `ship`, `land-and-deploy`), `gravitas-native` (`gravitas-highstakes`) |

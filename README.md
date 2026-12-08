@@ -80,8 +80,11 @@ GenZ/
 ├── rules/AGENTS.md                # Antigravity plugin invariants
 ├── skills/
 │   ├── genz/SKILL.md              # Primary orchestrator & auto-skill router
+│   ├── brain-design/SKILL.md      # Figma-to-Production UI/UX skill
+│   ├── brain-architect-system/SKILL.md # System Design, Scalability & Business Solutions
 │   ├── brain-memory/SKILL.md      # Cross-session memory skill
 │   └── brain-fullstack/SKILL.md   # Full-stack backend + UI/UX router
+├── references/stacks/             # Progressive-disclosure playbooks (MERN, Python/AI, Flutter, Laravel/.NET/Rust, DevOps)
 ├── agents/                        # Subagent role templates (architect, implementer, reviewer)
 ├── scripts/
 │   ├── memory_store.py            # Zero-dependency SQLite FTS5 + JSON memory CLI
