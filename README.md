@@ -85,7 +85,7 @@ GenZ/
 │   ├── brain-memory/SKILL.md      # Cross-session memory skill
 │   └── brain-fullstack/SKILL.md   # Full-stack backend + UI/UX router
 ├── references/stacks/             # Progressive-disclosure playbooks (MERN, Python/AI, Flutter, Laravel/.NET/Rust, DevOps)
-├── agents/                        # Subagent role templates (architect, implementer, reviewer)
+├── agents/                        # 10 specialized subagent roles (architect, BA, designer, DB, implementer, QA, security, DevOps, performance, reviewer)
 ├── scripts/
 │   ├── memory_store.py            # Zero-dependency SQLite FTS5 + JSON memory CLI
 │   ├── skill_from_url.py          # SSRF-safe documentation URL to SKILL.md generator

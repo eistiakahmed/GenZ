@@ -28,6 +28,15 @@ Use this skill for non-trivial feature builds, refactors, and debugging tasks.
 6. **CAPTURE_MEMORY**:
    - Persist durable decisions or non-obvious root causes using `brain-memory`.
 
+## 10-Subagent Engineering Team (`agents/`)
+Dispatch the matching role via `invoke_subagent` (`TypeName: "research"` for read-only roles, `TypeName: "self"` for implementation/test/fix roles):
+- **Planning & Design**: `brain-business-analyst`, `brain-architect`, `brain-designer`, `brain-db-engineer`
+- **Execution & QA**: `brain-implementer`, `brain-qa-tester`, `brain-devops`
+- **Audit & Optimization**: `brain-reviewer`, `brain-security`, `brain-performance`
+
+## Adapt & Learn When Blocked
+If an unfamiliar framework, API, or error blocks progress, never guess or give up—research the official documentation (or scaffold a new skill with `python3 scripts/skill_from_url.py <docs-url>`) and master it before implementing.
+
 ## Auto-Skill Routing (Zero Manual Slash Commands)
 
 The user does **not** need to type `/skill-name`. Automatically infer the required domain from the user's prompt and read/apply the corresponding `SKILL.md` directly (see `docs/INSTALLED_SKILLS_INDEX.md` for the full catalog):

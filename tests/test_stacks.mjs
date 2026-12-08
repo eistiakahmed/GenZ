@@ -23,6 +23,19 @@ const EXPECTED_STACKS = [
   "devops-saas.md",
 ];
 
+const EXPECTED_AGENTS = [
+  "brain-architect.md",
+  "brain-implementer.md",
+  "brain-reviewer.md",
+  "brain-business-analyst.md",
+  "brain-designer.md",
+  "brain-db-engineer.md",
+  "brain-qa-tester.md",
+  "brain-security.md",
+  "brain-devops.md",
+  "brain-performance.md",
+];
+
 test("All GenZ skills exist with valid YAML frontmatter", () => {
   for (const name of EXPECTED_SKILLS) {
     const file = path.join(REPO, "skills", name, "SKILL.md");
@@ -40,5 +53,15 @@ test("All progressive-disclosure stack playbooks exist and are routed in genz/SK
     assert.ok(fs.existsSync(fullPath), `Missing stack playbook ${stackFile}`);
     assert.ok(fs.readFileSync(fullPath, "utf-8").trim().length > 50, `Empty playbook ${stackFile}`);
     assert.ok(router.includes(`references/stacks/${stackFile}`), `Router missing ${stackFile}`);
+  }
+});
+
+test("All 10 specialized subagent definitions exist with valid YAML frontmatter", () => {
+  for (const agentFile of EXPECTED_AGENTS) {
+    const fullPath = path.join(REPO, "agents", agentFile);
+    assert.ok(fs.existsSync(fullPath), `Missing agent ${agentFile}`);
+    const content = fs.readFileSync(fullPath, "utf-8");
+    assert.match(content, /^---\r?\nname:\s*\S+/m, `Missing frontmatter name in ${agentFile}`);
+    assert.match(content, /^description:\s*.+/m, `Missing frontmatter description in ${agentFile}`);
   }
 });
