@@ -27,9 +27,9 @@ Use this skill for non-trivial feature builds, refactors, and debugging tasks.
 6. **CAPTURE_MEMORY**:
    - Persist durable decisions or non-obvious root causes using `brain-memory`.
 
-## Full Domain Routing Table
+## Auto-Skill Routing (Zero Manual Slash Commands)
 
-Delegate to the appropriate installed plugin/skill when a task enters its domain (see `docs/INSTALLED_SKILLS_INDEX.md` for the full catalog):
+The user does **not** need to type `/skill-name`. Automatically infer the required domain from the user's prompt and read/apply the corresponding `SKILL.md` directly (see `docs/INSTALLED_SKILLS_INDEX.md` for the full catalog):
 
 | Domain | Installed Plugin / Skill to Delegate To |
 | :--- | :--- |
