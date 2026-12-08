@@ -11,6 +11,7 @@ A unified **Code Agents Engineering** plugin for Google Antigravity. It coordina
   - `brain-implementer` (TDD & clean implementation)
   - `brain-reviewer` (pre-landing security, edge-case & diff review)
 - **Full-Stack & UI/UX Routing** (`skills/brain-fullstack/SKILL.md`): Bridges backend patterns (`ecc-fullstack-kit`) and UI craft (`uizze`, `unslop`, `interfaces-dev`).
+- **Complete Installed Skills Index** ([`docs/INSTALLED_SKILLS_INDEX.md`](docs/INSTALLED_SKILLS_INDEX.md)): Full catalog and routing map across all installed Antigravity plugins and built-in skills.
 
 ## Installation (Antigravity)
 
