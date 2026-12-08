@@ -15,6 +15,7 @@ Use this skill for non-trivial feature builds, refactors, and debugging tasks.
    - If the workspace has a `.gitnexus` index, run `gitnexus impact <symbol>` or `gitnexus detect-changes`.
    - Otherwise, run `rg -n "<symbol>"` to locate all callers, tests, and config references.
 3. **PLAN_AND_APPROVE (Hard Gate)**:
+   - **Iterative Clarification**: If any requirement, business flow, or edge case is unclear, keep asking targeted clarifying questions until 100% understood—never guess.
    - Dispatch a read-only `Brain Architect` subagent (`TypeName: "research"` with `agents/brain-architect.md` role) if deep multi-file research is needed.
    - Present a deep architectural plan: exact files to create/modify, data models, API contracts, blast radius, error boundaries, and verification commands.
    - **STOP and wait for explicit user approval** before any code or file edits.

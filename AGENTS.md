@@ -10,3 +10,5 @@ This project follows **Coding Brain** engineering standards across all coding ag
 5. **Verify After Last Edit**: Run relevant tests/linters after the final edit; never claim completion from stale results.
 6. **Capture Durable Learnings**: Record non-obvious bug root causes or architectural decisions via `python3 scripts/memory_store.py add` at task completion.
 7. **Auto-Skill Routing**: Automatically match the user's natural-language request to the right skill in `skills/` (or installed skills) without requiring manual `/skill-name` commands.
+8. **Iterative Clarification Gate**: If requirements or business flows are ambiguous, keep asking targeted clarifying questions until 100% clear—never guess.
+9. **Zero-Hallucination Verification**: Only report file paths, symbols, and test outputs directly observed in tool output; run `./scripts/gate.sh` after the final edit.
