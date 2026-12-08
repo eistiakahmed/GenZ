@@ -4,7 +4,7 @@
 
 `genz` is an Antigravity plugin & cross-agent skill bundle that unifies four core engineering pillars into a single, non-conflicting workflow:
 1. **Codebase Intelligence & Impact Analysis**
-2. **Autonomous Plan → Implement → Test → Review Pipeline**
+2. **Deep Plan Gate + Subagent-Only Execution Pipeline**
 3. **Persistent Cross-Session Memory**
 4. **Full-Stack Backend & UI/UX Architecture Routing**
 
@@ -20,9 +20,9 @@
 | :--- | :--- | :--- |
 | `RECALL_MEMORY` | Load relevant project/global decisions & past bug root causes | `scripts/memory_store.py query` |
 | `IMPACT_ANALYSIS` | Map callers, dependents, and blast radius before editing | `gitnexus impact` or `rg` fallback |
-| `PLAN_AND_APPROVE` | Produce file-level architectural plan & await user approval | `brain-architect` / `genz` skill |
-| `IMPLEMENT_AND_TEST` | Implement modular changes with strict validation, `ponytail` minimal diffs & tests | `brain-implementer` / `workflows/genz_pipeline.py` |
-| `REVIEW_AND_VERIFY` | Audit diff for security, edge cases, dead code & test pass (`gstack` + `ponytail`) | `brain-reviewer` |
+| `PLAN_AND_APPROVE` | Produce file-level architectural plan & **stop for explicit user approval** | `Brain Architect` / `genz` skill |
+| `IMPLEMENT_AND_TEST` | Delegate modular changes & tests to subagents with `ponytail` minimal diffs | `Brain Implementer` / `workflows/genz_pipeline.py` |
+| `REVIEW_AND_VERIFY` | Audit diff for security, edge cases, dead code & test pass (`gstack` + `ponytail`) | `Brain Reviewer` |
 | `CAPTURE_MEMORY` | Record durable decisions, patterns, or bugfixes | `scripts/memory_store.py add` |
 
 ---
@@ -50,19 +50,24 @@ File location:
 }
 ```
 
-### Error Boundaries
+### Error Boundaries & Concurrency
 - **Invalid inputs**: `kind` must be one of `decision`, `bugfix`, `pattern`, `architecture`; `title` and `summary` must be non-empty.
 - **Corrupted JSON**: Raises a descriptive `ValueError` with the file path rather than silently overwriting existing data.
-- **Crash safety**: Writes to a sibling temporary file in the same directory, flushes, and atomically replaces via `os.replace()`.
+- **Crash & concurrency safety**: Acquires an advisory lock (`fcntl.flock` on POSIX, `msvcrt.locking` on Windows) around read-modify-write cycles, writes to a sibling temporary file, flushes with `os.fsync()`, and atomically replaces via `os.replace()`.
 - **Missing `gitnexus` index**: Workflows fall back to `rg` symbol search without failing.
 
 ---
 
-## 5. Universal Cross-Agent Support
+## 4. Universal Cross-Agent Support
 
 - **Instruction Entrypoints**: `AGENTS.md` (universal), `CLAUDE.md` (Claude Code), `.cursor/rules/genz.mdc` (Cursor), `rules/AGENTS.md` (Antigravity plugin).
 - **Installer**: `scripts/install.sh` links skills/plugins into `~/.gemini/config/plugins/genz`, `~/.agents/skills/`, `~/.claude/skills/`, `~/.codex/skills/`, or `.cursor/rules/`.
 - **NPX Package (`@eistiakahmed/genz`)**: `package.json` + `bin/cli.mjs` provide zero-dependency `install`, `setup`, `memory`, and `doctor` subcommands via `npx`. Copies files on `install` so ephemeral `npx` cache cleanups never leave broken symlinks (pure skills + CLI, no MCP server required).
 
+---
+
+## 5. Tradeoffs & Decisions
+
 - **Zero-dependency Python stdlib for `memory_store.py`**: Chosen over SQLite/external vector DBs so the plugin works out-of-the-box on any machine without `pip install`. Can be upgraded to SQLite FTS5 later behind the same CLI contract.
-- **Symlinked Plugin Source**: Keeping the repo in `~/.gemini/antigravity/scratch/coding-brain` and symlinking to `~/.gemini/config/plugins/coding-brain` allows clean Git version control and live Antigravity loading simultaneously.
+- **Symlinked Plugin Source**: Keeping the repo in `~/.gemini/antigravity/scratch/coding-brain` and symlinking to `~/.gemini/config/plugins/genz` allows clean Git version control and live Antigravity loading simultaneously.
+- **Hard Plan Gate + Subagent Execution**: Enforced in `rules/AGENTS.md`, `AGENTS.md`, `CLAUDE.md`, `.cursor/rules/genz.mdc`, and `skills/genz/SKILL.md` so no agent edits code without an approved plan.
