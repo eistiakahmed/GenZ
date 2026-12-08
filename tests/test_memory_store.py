@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import sys
 import tempfile
+import threading
 import unittest
 from pathlib import Path
 
@@ -67,6 +68,30 @@ class TestMemoryStore(unittest.TestCase):
         self.store_path.write_text("{not-json", encoding="utf-8")
         with self.assertRaises(ValueError):
             memory_store.load_store(self.store_path)
+
+    def test_concurrent_adds_do_not_lose_entries(self) -> None:
+        errors: list[Exception] = []
+
+        def worker(idx: int) -> None:
+            try:
+                memory_store.add_entry(
+                    self.store_path,
+                    kind="pattern",
+                    title=f"Concurrent entry {idx}",
+                    summary="Verify lock prevents lost updates.",
+                )
+            except Exception as exc:  # pragma: no cover
+                errors.append(exc)
+
+        threads = [threading.Thread(target=worker, args=(i,)) for i in range(10)]
+        for t in threads:
+            t.start()
+        for t in threads:
+            t.join()
+
+        self.assertEqual(errors, [])
+        entries = memory_store.query_entries(self.store_path, limit=20)
+        self.assertEqual(len(entries), 10)
 
 
 if __name__ == "__main__":

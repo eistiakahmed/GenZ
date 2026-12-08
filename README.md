@@ -108,6 +108,11 @@ ln -sfn ~/.gemini/antigravity/scratch/coding-brain ~/.gemini/config/plugins/codi
 
 Antigravity automatically discovers and loads the plugin on your next turn. You can also toggle it on/off in Antigravity's **Customizations / Plugins** UI.
 
+### Prerequisites & Graceful Degradation
+
+- **Required**: Python 3.10+ (stdlib only—no `pip install` needed).
+- **Optional Companion Plugins**: `coding-brain` works standalone using Antigravity's built-in tools (`rg`, `run-workflow`, `invoke_subagent`), and automatically delegates to companion plugins (`gitnexus`, `ponytail`, `gstack`, `ecc-fullstack-kit`, `gsd-core`, `superpowers`, `uizze`, `unslop`, `claude-seo`, `data-agent-kit-plugin`) **if** they are installed. If a companion plugin is absent, `coding-brain` falls back cleanly to built-in tools.
+
 ---
 
 ## Persistent Memory CLI (`scripts/memory_store.py`)

@@ -8,14 +8,16 @@ in a versioned JSON file with strict input validation and atomic writes.
 from __future__ import annotations
 
 import argparse
+import fcntl
 import json
 import os
 import sys
 import tempfile
 import uuid
+from contextlib import contextmanager
 from datetime import datetime, timezone
 from pathlib import Path
-from typing import Any
+from typing import Any, Iterator
 
 VALID_KINDS = ("decision", "bugfix", "pattern", "architecture")
 SCHEMA_VERSION = 1
@@ -69,6 +71,19 @@ def _split_csv(value: str | None) -> list[str]:
     return [item.strip() for item in value.split(",") if item.strip()]
 
 
+@contextmanager
+def _store_lock(path: Path) -> Iterator[None]:
+    """Acquire an exclusive advisory lock for read-modify-write cycles."""
+    path.parent.mkdir(parents=True, exist_ok=True)
+    lock_path = path.with_suffix(".lock")
+    with open(lock_path, "a+", encoding="utf-8") as lock_file:
+        fcntl.flock(lock_file.fileno(), fcntl.LOCK_EX)
+        try:
+            yield
+        finally:
+            fcntl.flock(lock_file.fileno(), fcntl.LOCK_UN)
+
+
 def add_entry(
     path: Path,
     *,
@@ -90,7 +105,6 @@ def add_entry(
     if not clean_summary:
         raise ValueError("summary must be non-empty")
 
-    store = load_store(path)
     entry = {
         "id": uuid.uuid4().hex[:12],
         "kind": kind,
@@ -100,8 +114,10 @@ def add_entry(
         "files": sorted(set(f.strip() for f in (files or []) if f.strip())),
         "created_at": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
     }
-    store["entries"].append(entry)
-    save_store_atomic(path, store)
+    with _store_lock(path):
+        store = load_store(path)
+        store["entries"].append(entry)
+        save_store_atomic(path, store)
     return entry
 
 
