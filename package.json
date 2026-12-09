@@ -1,6 +1,6 @@
 {
   "name": "@eistiakahmed/genz",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "description": "GenZ: Unified engineering brain skill & plugin bundle for Antigravity, Claude Code, Codex, and Cursor.",
   "type": "module",
   "license": "MIT",
