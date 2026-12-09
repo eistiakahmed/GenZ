@@ -11,6 +11,7 @@ const EXPECTED_SKILLS = [
   "genz",
   "brain-design",
   "brain-architect-system",
+  "brain-fde",
   "brain-memory",
   "brain-fullstack",
 ];
@@ -21,6 +22,7 @@ const EXPECTED_STACKS = [
   "flutter-mobile.md",
   "laravel-dotnet-rust.md",
   "devops-saas.md",
+  "fde-delivery.md",
 ];
 
 const EXPECTED_AGENTS = [

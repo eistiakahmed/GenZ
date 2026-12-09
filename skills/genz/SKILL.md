@@ -45,6 +45,7 @@ The user does **not** need to type `/skill-name`. Automatically infer the requir
 | :--- | :--- |
 | **Workflow & Milestone Planning** | `gsd-core` (`gsd-spec-phase`, `gsd-plan-phase`, `gsd-execute-phase`), `superpowers` (`brainstorming`, `writing-plans`, `subagent-driven-development`), `gstack` (`office-hours`, `plan-eng-review`, `autoplan`) |
 | **System Design & Business Solutions** | `brain-architect-system`, `references/stacks/devops-saas.md`, `notion` (if connected) |
+| **FDE Rapid Client Delivery** | `brain-fde`, `references/stacks/fde-delivery.md` |
 | **Figma / UI-First Design** | `brain-design`, `uizze` (`ui-design`, `image-to-ui`, `anti-ui-slop`), `unslop`, `impeccable`, `ui-ux-pro-max`, `shadcn-ui`, `interfaces-dev` |
 | **Codebase Graph & Impact** | `gitnexus` (`gitnexus-exploring`, `gitnexus-impact-analysis`, `gitnexus-debugging`, `gitnexus-taint-analysis`, `gitnexus-refactoring`) |
 | **MERN / Next.js / TypeScript** | `references/stacks/mern-nextjs.md`, `ecc-fullstack-kit` (`nextjs-turbopack`, `react-patterns`, `nestjs-patterns`, `prisma-patterns`, `postgres-patterns`) |
