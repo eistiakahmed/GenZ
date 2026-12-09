@@ -11,7 +11,7 @@
     "url": "git+https://github.com/eistiakahmed/GenZ.git"
   },
   "bin": {
-    "genz": "./bin/cli.mjs"
+    "genz": "bin/cli.mjs"
   },
   "engines": {
     "node": ">=18.0.0"
