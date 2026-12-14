@@ -163,7 +163,7 @@ function runDoctor() {
   }
 
   const pluginsDir = path.join(home, ".gemini", "config", "plugins");
-  const companions = ["gitnexus", "ponytail", "gstack", "ecc-fullstack-kit", "uizze", "gsd-core"];
+  const companions = ["gitnexus", "gstack", "rea", "ponytail", "superpowers", "ecc-fullstack-kit", "security-audit-skill", "gsd-core"];
   console.log("  Optional Companion Plugins:");
   for (const name of companions) {
     const present = fs.existsSync(path.join(pluginsDir, name));
@@ -189,7 +189,7 @@ function runSetup(extraArgs) {
     }
   }
 
-  const marketplaceCompanions = ["ponytail", "gstack", "ecc-fullstack-kit", "uizze", "gsd-core"];
+  const marketplaceCompanions = ["gstack", "rea", "ponytail", "superpowers", "ecc-fullstack-kit", "security-audit-skill", "gsd-core"];
   console.log("Antigravity Marketplace companions:");
   for (const name of marketplaceCompanions) {
     const present = fs.existsSync(path.join(pluginsDir, name));

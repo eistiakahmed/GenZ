@@ -62,3 +62,22 @@
 - **Locations**: `<cwd>/.genz/memory.json` (project) or `~/.genz/memory.json` (global), with legacy `.coding-brain/memory.json` read fallback.
 - **Safety**: Exclusive advisory lock (`fcntl.flock` on POSIX, `msvcrt.locking` on Windows), atomic temp-file + `os.fsync()` + `os.replace()`, paired with SQLite FTS5 (`memory.db`) BM25 search.
 - **Always-On Auto-Router**: Compact intent → built-in skill path table embedded directly in `rules/AGENTS.md`, `AGENTS.md`, `CLAUDE.md`, and `.cursor/rules/genz.mdc`.
+
+---
+
+## 6. Task-Size Triage & 7-Companion Synergy
+
+### Task-Size Triage (Quota & Speed Optimization)
+- **Quick Tasks** (pure questions, single-file tweaks, 1–2 line fixes): Execute inline directly—skip subagent spawning and pre-work doc ceremony to avoid wasting quota.
+- **Heavy / Risky Tasks** (multi-file features, refactors, DB migrations, auth/security changes): Enforce the full `brain-safety-plan` 3-step audit, pre-work `docs/` spec, explicit user approval, and parallel subagents (`agents/brain-*.md`) only when slices are independent.
+
+### 7-Companion Precedence Contract
+When installed alongside `GenZ`, responsibilities are cleanly partitioned so workflows never collide:
+- **`GenZ`**: Master plan gate, `docs/` specs, `.genz/memory.json`, `./scripts/gate.sh`.
+- **`ponytail`**: Minimal-diff discipline and `ponytail-review`.
+- **`superpowers`**: `systematic-debugging`, `test-driven-development`, and `using-git-worktrees`.
+- **`ecc-fullstack-kit`**: Deep stack patterns (MERN, Python, Flutter, Postgres/Prisma/Redis, Docker).
+- **`gstack`**: Pre-landing `/review`, `/cso`, browser `/qa`, `/investigate`, and `/ship`.
+- **`security-audit-skill`**: 6-phase adversarial security auditing.
+- **`gsd-core`**: Multi-milestone roadmaps (`ROADMAP.md`, `gsd-plan-phase`, `gsd-execute-phase`).
+- **`rea`**: Reverse engineering web/Electron apps, bundles, and undocumented APIs.

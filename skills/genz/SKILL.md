@@ -5,28 +5,27 @@ description: Primary GenZ orchestrator: coordinates memory recall, codebase impa
 
 # GenZ Orchestrator
 
-Use this skill for non-trivial feature builds, refactors, and debugging tasks.
+Use this skill for multi-file features, refactors, debugging, and system design. For quick questions or 1–2 file fixes, use **Task-Size Triage** and execute inline without spawning subagents.
 
 ## Pipeline
 
 1. **RECALL_MEMORY & READ_DOCS**:
-   - Run `python3 ~/.gemini/config/plugins/genz/scripts/memory_store.py query --q "<topic-or-module>" --limit 5` and read any existing `docs/features/`, `docs/legacy/`, or `docs/issues/` files for the target area.
+   - Run `python3 ~/.gemini/config/plugins/genz/scripts/memory_store.py query --q "<topic-or-module>" --limit 5` and read existing `docs/features/`, `docs/legacy/`, or `docs/issues/`.
 2. **IMPACT_ANALYSIS**:
-   - If the workspace has a `.gitnexus` index, run `gitnexus impact <symbol>` or `gitnexus detect-changes`.
-   - Otherwise, run `rg -n "<symbol>"` to locate all callers, tests, and config references.
+   - Run `gitnexus impact <symbol>` if indexed, otherwise `rg -n "<symbol>"` to trace callers and tests.
 3. **PLAN_AND_APPROVE (Strict 3-Step Safety Barrier)**:
-   - Follow `skills/brain-safety-plan/SKILL.md` strictly: **Step 1** Full Codebase & Dependency Audit → **Step 2** System Impact & Regression Risk Report (Architecture Context, Touched Surfaces, Breaking Risk Assessment, Preservation Guarantee) → **Step 3** Step-by-Step Implementation Plan.
-   - **Iterative Clarification**: If any requirement, business flow, or edge case is unclear, keep asking targeted clarifying questions until 100% understood—never guess.
-   - Dispatch a read-only `Brain Architect` subagent (`TypeName: "research"` with `agents/brain-architect.md` role) if deep multi-file research is needed.
+   - Follow `skills/brain-safety-plan/SKILL.md` strictly: **Step 1** Audit → **Step 2** Regression Risk Report & Preservation Guarantee → **Step 3** Step-by-Step Plan (and pre-work spec in `docs/`).
+   - **Iterative Clarification**: Keep asking targeted questions if anything is unclear—never guess.
    - **PAUSE & WAIT**: Do NOT edit application code until the user confirms with "Proceed", "Approved", or revision feedback.
-4. **IMPLEMENT_AND_TEST (Subagent Execution)**:
-   - Delegate all code and test implementation to subagents (`TypeName: "self"` with `agents/brain-implementer.md` role via `invoke_subagent`, or parallel fan-out via `workflows/genz_pipeline.py` with `run_workflow`).
-   - Enforce `ponytail` discipline: smallest complete change, zero speculative abstractions, reuse existing helpers.
-5. **REVIEW_AND_VERIFY (Subagent Audit)**:
-   - Run tests/linters after the last edit.
-   - Dispatch a read-only `Brain Reviewer` subagent (`TypeName: "research"` with `agents/brain-reviewer.md` role) alongside `ponytail-review` and `gstack` (`review`, `cso`, `qa`) for pre-landing security, edge-case, and diff-quality review.
+4. **IMPLEMENT_AND_TEST (Triage: Inline vs. Subagents)**:
+   - Execute minor changes inline; for heavy/parallel slices, delegate to subagents (`TypeName: "self"` with `agents/brain-implementer.md`, or `workflows/genz_pipeline.py`) enforcing `ponytail` minimal diffs and `superpowers` TDD/worktrees.
+5. **REVIEW_AND_VERIFY**:
+   - Run `./scripts/gate.sh` (or tests/linters) after the last edit, and audit via `Brain Reviewer` alongside `ponytail-review`, `gstack` (`/review`, `/cso`, `/qa`), and `security-audit-skill`.
 6. **CAPTURE_MEMORY & SYNC_DOCS**:
-   - Update `docs/features/<feature>.md` (or `docs/issues/` / `docs/legacy/` per `docs/DOCUMENTATION_STANDARD.md`) with final paths, test evidence, and future notes, and persist durable learnings using `brain-memory`.
+   - Update `docs/` (`docs/DOCUMENTATION_STANDARD.md`) with final paths and test evidence, and persist durable learnings via `brain-memory`.
+
+## 7-Companion Precedence
+`GenZ` owns the safety barrier, `docs/`, and memory. Delegate minimal diffs to `ponytail`, TDD/debugging/worktrees to `superpowers`, deep stack patterns to `ecc-fullstack-kit`, PR/QA/shipping to `gstack`, 6-phase adversarial security to `security-audit-skill`, multi-milestone roadmaps to `gsd-core`, and reverse engineering to `rea`.
 
 ## 10-Subagent Engineering Team (`agents/`)
 Dispatch the matching role via `invoke_subagent` (`TypeName: "research"` for read-only roles, `TypeName: "self"` for implementation/test/fix roles):
