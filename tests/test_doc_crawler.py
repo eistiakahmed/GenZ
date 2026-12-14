@@ -66,6 +66,42 @@ class TestDocCrawler(unittest.TestCase):
         urls = doc_crawler.parse_sitemap_urls(xml, host="docs.example.com", path_prefix="/guide/")
         self.assertEqual(urls, ["https://docs.example.com/guide/start"])
 
+    def test_crawl_docs_with_sitemap_seeds_urls_and_handles_missing_sitemap(self) -> None:
+        site = {
+            "https://docs.example.com/sitemap.xml": """<?xml version="1.0" encoding="UTF-8"?>
+            <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+              <url><loc>https://docs.example.com/guide/api.html</loc></url>
+              <url><loc>https://docs.example.com/blog/other.html</loc></url>
+            </urlset>""",
+            "https://docs.example.com/guide/index.html": "<html><head><title>Home</title></head><body><p>Index</p></body></html>",
+            "https://docs.example.com/guide/api.html": "<html><head><title>API</title></head><body><p>Endpoints</p></body></html>",
+        }
+        pages = doc_crawler.crawl_docs(
+            "https://docs.example.com/guide/index.html",
+            max_pages=5,
+            max_depth=0,
+            use_sitemap=True,
+            fetcher=lambda u: site[u],
+        )
+        self.assertEqual([p["url"] for p in pages], [
+            "https://docs.example.com/guide/index.html",
+            "https://docs.example.com/guide/api.html",
+        ])
+
+        def no_sitemap(url: str) -> str:
+            if url.endswith("/sitemap.xml"):
+                raise RuntimeError("404")
+            return site[url]
+
+        fallback_pages = doc_crawler.crawl_docs(
+            "https://docs.example.com/guide/index.html",
+            max_pages=5,
+            max_depth=0,
+            use_sitemap=True,
+            fetcher=no_sitemap,
+        )
+        self.assertEqual([p["url"] for p in fallback_pages], ["https://docs.example.com/guide/index.html"])
+
 
 if __name__ == "__main__":
     unittest.main()

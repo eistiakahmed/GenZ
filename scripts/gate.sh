@@ -28,11 +28,15 @@ fi
 
 # 3. Node.js / TypeScript checks
 if [ -f "package.json" ] && command -v node >/dev/null 2>&1; then
-  if [ -f "tsconfig.json" ] && command -v npx >/dev/null 2>&1; then
-    step "Running TypeScript typecheck"
-    npx --no-install tsc --noEmit || warn "tsc not installed locally"
+  if [ -f "tsconfig.json" ]; then
+    if [ -x "./node_modules/.bin/tsc" ]; then
+      step "Running TypeScript typecheck"
+      ./node_modules/.bin/tsc --noEmit || FAIL=1
+    else
+      warn "tsc not installed locally"
+    fi
   fi
-  if find tests -maxdepth 2 -name "*.test.*" -o -name "test_*.mjs" 2>/dev/null | grep -q .; then
+  if [ -d "tests" ] && find tests -maxdepth 2 -name "test_*.mjs" 2>/dev/null | grep -q .; then
     step "Running Node tests"
     node --test tests/test_*.mjs || FAIL=1
   elif node -e 'const p=require("./package.json"); process.exit(p.scripts?.test ? 0 : 1)' 2>/dev/null; then

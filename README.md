@@ -1,20 +1,18 @@
 # GenZ
 
-**An FDE-mindset, multi-agent engineering brain for AI coding agents.**
+GenZ is an engineering brain for AI coding agents built for shipping real production software and daily vibe coding without breaking existing business logic.
 
-GenZ equips **Antigravity**, **Claude Code**, **OpenAI Codex**, and **Cursor** with strict business-first planning gates, automatic stack routing, 10 specialized subagent roles, deterministic quality gates, and persistent cross-session memory—with zero manual `/skill-name` commands.
-
----
+It gives **Antigravity**, **Claude Code**, **OpenAI Codex**, and **Cursor** a disciplined senior workflow: interview first so the AI never guesses your business rules, keep compact per-project context and daily progress docs so agents stop burning token limits re-reading your whole repo, run a strict 3-step safety audit before big edits, and verify every change through deterministic tests and quality gates.
 
 ## Quick Start
 
-Install globally across your coding agents in one command:
+Install GenZ globally across your coding agents:
 
 ```bash
 npx -y @eistiakahmed/genz install all
 ```
 
-Or target a specific agent:
+Or target one agent at a time:
 
 ```bash
 npx -y @eistiakahmed/genz install antigravity
@@ -24,61 +22,77 @@ npx -y @eistiakahmed/genz install agents
 npx -y @eistiakahmed/genz install cursor
 ```
 
-*(You can also run directly from GitHub via `npx -y github:eistiakahmed/GenZ install all`.)*
+Inside any production repository, scaffold the persistent context, daily progress log, and project rules:
 
----
+```bash
+npx -y @eistiakahmed/genz init
+```
+
+Check your environment, Python 3 availability, and installed companion plugins:
+
+```bash
+npx -y @eistiakahmed/genz doctor
+```
+
+## How It Works
+
+Instead of dumping generic code straight into a live repository, GenZ moves through a clear loop:
+
+1. **Read Project Context First**: Reads `docs/PROJECT_CONTEXT.md`, `docs/PROGRESS.md`, and `.genz/memory.json` so agents only open files relevant to the current task instead of scanning every folder on every turn.
+2. **Interview Before Planning**: Asks focused questions about actors, permissions, state transitions ("what happens next?"), edge cases, and production invariants. Proposes Option A (Recommended) vs. Option B with clear tradeoffs, and waits for approval. Never invents business logic on its own.
+3. **Pre-Work Safety Audit**: Maps callers and blast radius (`gitnexus impact` or `grep`), writes the pre-work spec in `docs/`, checks regression risks, and pauses until you confirm (`Proceed` or `Approved`). Quick 1-2 line fixes without ambiguity skip the heavy ceremony so token usage stays low.
+4. **Build and Verify**: Keeps changes minimal (`gate.sh`, syntax checks, tests, typecheck, and secret scan) while delegating heavy parallel work to specialized subagent roles.
+5. **Sync Daily Progress and Memory**: Updates `docs/PROGRESS.md` (done today, in progress, remaining for tomorrow, and incoming backlog) and saves architectural decisions to SQLite FTS5 memory.
 
 ## Core Capabilities
 
-| Pillar | What It Does |
+| Area | What GenZ Provides |
 | :--- | :--- |
-| **Business-First & FDE Delivery** | Maps actors, user flows, MVP scope, integrations, and migrations before UI or code. |
-| **Deep Plan & Approval Gate** | Enforces an architectural plan, impact analysis, and explicit user sign-off before edits. |
-| **10-Agent Engineering Team** | Coordinates specialized roles: Business Analyst, Architect, Designer, DB Engineer, Implementer, QA, Security, DevOps, Performance, and Reviewer. |
-| **18 Self-Contained Built-In Skills** | Ships built-in mastery for Frontend/UI, Backend/API, SQL/DB, Full-Stack, DevOps, System Design, Security (OWASP/STRIDE), Debugging/TDD, Testing/QA, Performance/OTel, AI/LLM/RAG, Git/Release, GSDC FDE, Safety Audit, Mentor/Teacher mode, Memory, and Auto-Skill Maker. |
-| **Always-On Auto-Router & Mentor Mode** | Automatically detects your stack and loads the right built-in skill on turn 1 (zero `/skill-name`), while explaining *why* and comparing architectural tradeoffs like a Principal Engineer. |
-| **Docs Crawler & Auto-Skill Maker** | Crawls multi-page documentation sites (`genz crawl <url> --register`), extracts structured references, and generates + registers new `SKILL.md` files automatically. |
-| **Deterministic Quality Gate** | Runs manifest validation, syntax checks, linters, typechecks, unit tests, and secret scans via `gate.sh`. |
-| **Cross-Session Memory** | Stores architectural decisions and bug root causes in `.genz/memory.json` with SQLite FTS5 BM25 search and file locking. |
-
----
+| **Interactive Business-Logic Interview** | Asks clarifying questions, recommends Option A/B approaches, and waits for confirmation before planning or writing logic (`brain-interview`). |
+| **Persistent Project Context and Progress** | Tracks business rules, architecture maps, done today, in progress, tomorrow's queue, and mid-day tasks (`brain-project-sync` + `genz init`). |
+| **20 Built-In Skills** | Self-contained skills covering Frontend/UI, Backend/API, SQL/DB, Full-Stack, System Design, DevOps, Security, Debugging/TDD, Testing/QA, Performance, AI/RAG, Git, FDE, Mentor mode, Memory, and Skill Crawling. Zero manual `/skill-name` commands required. |
+| **10 Specialized Subagents** | Dedicated agent prompts for Business Analyst, Architect, Designer, DB Engineer, Implementer, QA Tester, Security, DevOps, Performance, and Reviewer. |
+| **Forward-Deployed Engineering (FDSE)** | Practical workflows for embedded client discovery, keeping client integrations cleanly separated from core product logic, dirty data migrations, and clean team handoffs (`brain-fde`). |
+| **Companion Synergy** | Coordinates cleanly when paired with `ponytail`, `gstack`, `superpowers`, `ecc-fullstack-kit`, `impeccable`, `security-audit-skill`, `gsd-core`, and `rea` without duplicate ceremonies. |
+| **Docs Crawler and Skill Maker** | Crawls public documentation pages (with optional `/sitemap.xml` seeding and SSRF protection) and generates + registers new `SKILL.md` files (`genz crawl`). |
+| **Deterministic Quality Gate** | Validates manifests, checks bash/Python/JS syntax, runs `tsc`, executes project tests, and scans tracked files for accidental secrets (`genz gate`). |
+| **Cross-Session Memory** | Stores project and global decisions/root causes in `.genz/memory.json` with SQLite FTS5 BM25 search and OS file locking (`genz memory`). |
 
 ## CLI Reference
 
 ```bash
-# Check environment, agent directories, and optional companion plugins
+# Scaffold docs/PROJECT_CONTEXT.md, docs/PROGRESS.md, and .genz/RULES.md
+npx -y @eistiakahmed/genz init [dir] [--force]
+
+# Check runtimes, agent paths, and optional companion plugins
 npx -y @eistiakahmed/genz doctor
 
-# Check & auto-install supported companion tools (e.g., gitnexus)
+# Check and optionally install companion CLI tools (gitnexus)
 npx -y @eistiakahmed/genz setup
 
-# Run the universal quality gate (lint, typecheck, tests, secret scan)
+# Run the universal quality gate in the current repository
 npx -y @eistiakahmed/genz gate
 
-# Crawl multi-page docs & auto-generate + register a new SKILL.md
-npx -y @eistiakahmed/genz crawl https://docs.example.com --name my-skill --max-pages 10 --register
+# Crawl multi-page docs (with optional /sitemap.xml seeding) and register a skill
+npx -y @eistiakahmed/genz crawl https://docs.example.com --name my-skill --max-pages 10 --sitemap --register
 
-# Generate a new SKILL.md from a single documentation URL
+# Generate a single-page SKILL.md from one documentation URL
 npx -y @eistiakahmed/genz learn https://docs.example.com --name my-skill
 
-# Manage persistent cross-session memory
+# Add, query, or list persistent cross-session memory
 npx -y @eistiakahmed/genz memory add --kind decision --title "..." --summary "..."
 npx -y @eistiakahmed/genz memory query --q "..."
 npx -y @eistiakahmed/genz memory list
 ```
 
----
+## Documentation
 
-## Documentation & Standards
+- [Feature Specification and State Machine](docs/features/genz.md)
+- [Engineering Documentation and Progress Standard](docs/DOCUMENTATION_STANDARD.md)
+- [Installed Skills and Plugins Index](docs/INSTALLED_SKILLS_INDEX.md)
 
-- [Feature Specification & Schemas](docs/features/genz.md)
-- [Engineering Documentation & Legacy Standard](docs/DOCUMENTATION_STANDARD.md)
-- [Installed Skills & Plugins Index](docs/INSTALLED_SKILLS_INDEX.md)
+## Contributing and License
 
----
-
-## Contributing & License
-
-Contributions are welcome—see [CONTRIBUTING.md](CONTRIBUTING.md) for guidelines and test instructions.
+Pull requests and bug reports are welcome. See [CONTRIBUTING.md](CONTRIBUTING.md) for local setup, coding standards, and test steps.
 
 Licensed under the [MIT License](LICENSE).

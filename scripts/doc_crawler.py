@@ -83,6 +83,7 @@ def crawl_docs(
     *,
     max_pages: int = 10,
     max_depth: int = 2,
+    use_sitemap: bool = False,
     fetcher: Callable[[str], str] = skill_from_url.fetch_html,
 ) -> list[dict[str, object]]:
     """Breadth-first crawl of same-origin docs pages returning structured page summaries."""
@@ -93,7 +94,21 @@ def crawl_docs(
 
     seed_parsed = urlparse(start_url)
     path_prefix = seed_parsed.path.rsplit("/", 1)[0] + "/" if "/" in seed_parsed.path else "/"
-    queue: deque[tuple[str, int]] = deque([(urldefrag(start_url)[0], 0)])
+    start_clean = urldefrag(start_url)[0]
+    queue: deque[tuple[str, int]] = deque([(start_clean, 0)])
+    queued: set[str] = {start_clean}
+    if use_sitemap and seed_parsed.scheme in {"http", "https"} and seed_parsed.netloc:
+        sitemap_url = f"{seed_parsed.scheme}://{seed_parsed.netloc}/sitemap.xml"
+        try:
+            xml_text = fetcher(sitemap_url)
+        except Exception:
+            xml_text = ""
+        if xml_text:
+            for s_url in parse_sitemap_urls(xml_text, host=seed_parsed.netloc, path_prefix=path_prefix, limit=max_pages):
+                clean_s = urldefrag(s_url)[0]
+                if clean_s not in queued:
+                    queued.add(clean_s)
+                    queue.append((clean_s, 0))
     visited: set[str] = set()
     pages: list[dict[str, object]] = []
 
@@ -117,7 +132,8 @@ def crawl_docs(
 
         if depth < max_depth and len(pages) < max_pages:
             for nxt in extract_same_origin_links(url, html, path_prefix=path_prefix):
-                if nxt not in visited:
+                if nxt not in visited and nxt not in queued:
+                    queued.add(nxt)
                     queue.append((nxt, depth + 1))
 
     return pages
@@ -201,6 +217,7 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument("--max-pages", type=int, default=10, help="Maximum pages to crawl (default: 10)")
     parser.add_argument("--max-depth", type=int, default=2, help="Maximum link depth (default: 2)")
     parser.add_argument("--out-dir", default=".", help="Repo root where skills/<name>/SKILL.md is written")
+    parser.add_argument("--sitemap", action="store_true", help="Seed crawl queue from /sitemap.xml")
     parser.add_argument("--register", action="store_true", help="Register new skill in skills/genz/SKILL.md")
     return parser
 
@@ -209,7 +226,12 @@ def main(argv: list[str] | None = None) -> int:
     parser = build_parser()
     args = parser.parse_args(argv)
     try:
-        pages = crawl_docs(args.url, max_pages=args.max_pages, max_depth=args.max_depth)
+        pages = crawl_docs(
+            args.url,
+            max_pages=args.max_pages,
+            max_depth=args.max_depth,
+            use_sitemap=args.sitemap,
+        )
         target = write_crawled_skill(
             Path(args.out_dir).resolve(),
             args.url,

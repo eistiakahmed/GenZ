@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Coding Brain universal CLI entrypoint for npx / npm.
+ * GenZ universal CLI entrypoint for npx / npm.
  */
 
 import { spawnSync } from "node:child_process";
@@ -14,6 +14,19 @@ const __dirname = path.dirname(__filename);
 const REPO_DIR = path.resolve(__dirname, "..");
 
 const VALID_TARGETS = ["antigravity", "claude", "codex", "cursor", "agents", "all"];
+
+const MARKETPLACE_COMPANIONS = [
+  "gstack",
+  "rea",
+  "ponytail",
+  "impeccable",
+  "superpowers",
+  "ecc-fullstack-kit",
+  "security-audit-skill",
+  "gsd-core",
+];
+
+const ALL_COMPANIONS = ["gitnexus", ...MARKETPLACE_COMPANIONS];
 
 const PLUGIN_ITEMS = [
   "plugin.json",
@@ -39,11 +52,12 @@ function printUsage() {
   console.log(`genz - Unified engineering brain for AI coding agents
 
 Usage:
-  npx -y github:eistiakahmed/GenZ <command> [options]
+  npx -y @eistiakahmed/genz <command> [options]
 
 Commands:
   install [target]   Install skills/plugin into agent config (default: all)
                      Targets: ${VALID_TARGETS.join(" | ")}
+  init [dir]         Scaffold project context, progress & rule docs (--force to overwrite)
   setup [--dry-run]  Check & auto-install supported companion tools (gitnexus)
   gate [dir]         Run universal quality gate (lint, typecheck, tests, secrets)
   crawl <url>        Crawl multi-page docs & auto-generate a registered SKILL.md
@@ -140,6 +154,93 @@ function runPythonScript(relPath, extraArgs) {
   process.exit(res.status ?? 0);
 }
 
+function buildInitTemplates(today) {
+  return [
+    [
+      "docs/PROJECT_CONTEXT.md",
+      `# Project Context
+
+## 1. Confirmed Business Logic & Domain Rules
+- Actors, roles, permissions, pricing/billing rules, and state transitions confirmed by the developer.
+
+## 2. Production Invariants (Do Not Break)
+- Live endpoints, database contracts, webhooks, and external SLAs that must remain backward-compatible.
+
+## 3. Architecture & File Map
+- Key entrypoints, services, schemas, and tests (open only relevant files instead of scanning the whole repo).
+
+## 4. Active Rules & Subagent Focus
+- Project conventions, verification commands, and companion plugins active in this workspace.
+`,
+    ],
+    [
+      "docs/PROGRESS.md",
+      `# Project Progress
+
+Last Updated: ${today}
+
+## Completed Today
+- [ ] Initialize GenZ project context and progress tracking
+
+## In Progress
+- [ ] None
+
+## Remaining / Next Session
+- [ ] Capture confirmed business logic in docs/PROJECT_CONTEXT.md via brain-interview
+
+## Incoming / Backlog
+- [ ] Add new client or developer tasks here as they arrive
+
+## Key Decisions
+- Record approved Option A/B choices and tradeoffs here.
+`,
+    ],
+    [
+      ".genz/RULES.md",
+      `# GenZ Project Rules
+
+1. Read \`docs/PROJECT_CONTEXT.md\` and \`docs/PROGRESS.md\` before scanning the repository.
+2. Never invent business logic: run \`brain-interview\` (ask questions + Option A/B tradeoffs + wait for explicit approval) before planning or coding.
+3. Run \`brain-safety-plan\` before multi-file, schema, or auth changes.
+4. Update \`docs/PROGRESS.md\` (done today, in progress, remaining, incoming) and run \`gate.sh\` after changes.
+`,
+    ],
+  ];
+}
+
+function runInit(extraArgs) {
+  let force = false;
+  let targetArg = ".";
+  let hasPositional = false;
+  for (const arg of extraArgs) {
+    if (arg === "--force" || arg === "-f") {
+      force = true;
+    } else if (arg === "-h" || arg === "--help") {
+      console.log("Usage: npx -y @eistiakahmed/genz init [dir] [--force]");
+      return;
+    } else if (arg.startsWith("-")) {
+      console.error(`Error: unknown option '${arg}' for init`);
+      process.exit(1);
+    } else if (!hasPositional) {
+      targetArg = arg;
+      hasPositional = true;
+    }
+  }
+
+  const targetRoot = path.resolve(targetArg);
+  const today = new Date().toISOString().slice(0, 10);
+  for (const [relPath, content] of buildInitTemplates(today)) {
+    const dest = path.join(targetRoot, relPath);
+    if (fs.existsSync(dest) && !force) {
+      console.log(`Exists (skipped): ${dest}`);
+      continue;
+    }
+    fs.mkdirSync(path.dirname(dest), { recursive: true });
+    fs.writeFileSync(dest, content, "utf-8");
+    console.log(`Created: ${dest}`);
+  }
+}
+
 function runDoctor() {
   const home = getHomeDir();
   const py = spawnSync("python3", ["--version"], { encoding: "utf-8" });
@@ -147,7 +248,7 @@ function runDoctor() {
   const git = spawnSync("git", ["--version"], { encoding: "utf-8" });
   const gitStatus = git.status === 0 ? git.stdout.trim() : "MISSING";
 
-  console.log("Coding Brain Doctor:");
+  console.log("GenZ Doctor:");
   console.log(`  Node.js: ${process.version}`);
   console.log(`  Python3: ${pyStatus}`);
   console.log(`  Git:     ${gitStatus}`);
@@ -163,9 +264,8 @@ function runDoctor() {
   }
 
   const pluginsDir = path.join(home, ".gemini", "config", "plugins");
-  const companions = ["gitnexus", "gstack", "rea", "ponytail", "superpowers", "ecc-fullstack-kit", "security-audit-skill", "gsd-core"];
   console.log("  Optional Companion Plugins:");
-  for (const name of companions) {
+  for (const name of ALL_COMPANIONS) {
     const present = fs.existsSync(path.join(pluginsDir, name));
     console.log(`    - ${name}: ${present ? "installed" : "not installed (using built-in fallback)"}`);
   }
@@ -189,9 +289,8 @@ function runSetup(extraArgs) {
     }
   }
 
-  const marketplaceCompanions = ["gstack", "rea", "ponytail", "superpowers", "ecc-fullstack-kit", "security-audit-skill", "gsd-core"];
   console.log("Antigravity Marketplace companions:");
-  for (const name of marketplaceCompanions) {
+  for (const name of MARKETPLACE_COMPANIONS) {
     const present = fs.existsSync(path.join(pluginsDir, name));
     console.log(`  - ${name}: ${present ? "installed" : "install via Antigravity Plugins Marketplace (optional)"}`);
   }
@@ -207,6 +306,8 @@ if (!cmd || cmd === "-h" || cmd === "--help" || cmd === "help") {
 
 if (cmd === "install") {
   runInstall(args[1] || "all");
+} else if (cmd === "init") {
+  runInit(args.slice(1));
 } else if (cmd === "setup") {
   runSetup(args.slice(1));
 } else if (cmd === "gate") {

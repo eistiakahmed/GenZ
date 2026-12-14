@@ -9,23 +9,25 @@ Use this skill for multi-file features, refactors, debugging, and system design.
 
 ## Pipeline
 
-1. **RECALL_MEMORY & READ_DOCS**:
-   - Run `python3 ~/.gemini/config/plugins/genz/scripts/memory_store.py query --q "<topic-or-module>" --limit 5` and read existing `docs/features/`, `docs/legacy/`, or `docs/issues/`.
-2. **IMPACT_ANALYSIS**:
-   - Run `gitnexus impact <symbol>` if indexed, otherwise `rg -n "<symbol>"` to trace callers and tests.
-3. **PLAN_AND_APPROVE (Strict 3-Step Safety Barrier)**:
+1. **PROJECT_CONTEXT & RECALL_MEMORY**:
+   - Read `docs/PROJECT_CONTEXT.md`, `docs/PROGRESS.md`, and `.genz/RULES.md` first (`skills/brain-project-sync/SKILL.md`) so you only open targeted files instead of rescanning the entire codebase.
+   - Query `python3 ~/.gemini/config/plugins/genz/scripts/memory_store.py query --q "<topic-or-module>" --limit 5` and read existing `docs/features/`, `docs/legacy/`, or `docs/issues/`.
+2. **INTERVIEW_BUSINESS_LOGIC (Zero Self-Invented Logic)**:
+   - Run `skills/brain-interview/SKILL.md`: ask 3-5 focused questions about actors, "what happens next?", edge cases, and production safety boundaries; share Option A (Recommended) vs. Option B tradeoffs; get explicit user confirmation before writing any plan or logic.
+3. **IMPACT_ANALYSIS**:
+   - Run `gitnexus impact <symbol>` if indexed, otherwise `grep -rn "<symbol>"` to trace callers and tests.
+4. **PLAN_AND_APPROVE (Strict 3-Step Safety Barrier)**:
    - Follow `skills/brain-safety-plan/SKILL.md` strictly: **Step 1** Audit → **Step 2** Regression Risk Report & Preservation Guarantee → **Step 3** Step-by-Step Plan (and pre-work spec in `docs/`).
-   - **Iterative Clarification**: Keep asking targeted questions if anything is unclear—never guess.
    - **PAUSE & WAIT**: Do NOT edit application code until the user confirms with "Proceed", "Approved", or revision feedback.
-4. **IMPLEMENT_AND_TEST (Triage: Inline vs. Subagents)**:
+5. **IMPLEMENT_AND_TEST (Triage: Inline vs. Subagents)**:
    - Execute minor changes inline; for heavy/parallel slices, delegate to subagents (`TypeName: "self"` with `agents/brain-implementer.md`, or `workflows/genz_pipeline.py`) enforcing `ponytail` minimal diffs and `superpowers` TDD/worktrees.
-5. **REVIEW_AND_VERIFY**:
+6. **REVIEW_AND_VERIFY**:
    - Run `./scripts/gate.sh` (or tests/linters) after the last edit, and audit via `Brain Reviewer` alongside `ponytail-review`, `gstack` (`/review`, `/cso`, `/qa`), and `security-audit-skill`.
-6. **CAPTURE_MEMORY & SYNC_DOCS**:
-   - Update `docs/` (`docs/DOCUMENTATION_STANDARD.md`) with final paths and test evidence, and persist durable learnings via `brain-memory`.
+7. **PROGRESS_SYNC & CAPTURE_MEMORY**:
+   - Update `docs/PROGRESS.md` (done today, in progress, remaining, incoming), `docs/PROJECT_CONTEXT.md` (if rules changed), feature docs (`docs/DOCUMENTATION_STANDARD.md`), and persist durable learnings via `brain-memory`.
 
-## 7-Companion Precedence
-`GenZ` owns the safety barrier, `docs/`, and memory. Delegate minimal diffs to `ponytail`, TDD/debugging/worktrees to `superpowers`, deep stack patterns to `ecc-fullstack-kit`, PR/QA/shipping to `gstack`, 6-phase adversarial security to `security-audit-skill`, multi-milestone roadmaps to `gsd-core`, and reverse engineering to `rea`.
+## Companion Precedence
+`GenZ` owns the interview gate, `docs/PROJECT_CONTEXT.md` / `docs/PROGRESS.md`, safety barrier, and memory. Delegate minimal diffs to `ponytail`, TDD/debugging/worktrees to `superpowers`, UI craft to `impeccable`, deep stack patterns to `ecc-fullstack-kit`, PR/QA/shipping to `gstack`, 6-phase adversarial security to `security-audit-skill`, multi-milestone roadmaps to `gsd-core`, and reverse engineering to `rea`.
 
 ## 10-Subagent Engineering Team (`agents/`)
 Dispatch the matching role via `invoke_subagent` (`TypeName: "research"` for read-only roles, `TypeName: "self"` for implementation/test/fix roles):
@@ -42,6 +44,9 @@ The user does **not** need to type `/skill-name`. Automatically infer the requir
 
 | Domain | Built-In GenZ Skill & Optional Companions |
 | :--- | :--- |
+| **Business-Logic Interview (Before Coding)** | `skills/brain-interview/SKILL.md` |
+| **Per-Project Context & Daily Progress** | `skills/brain-project-sync/SKILL.md` (`docs/PROJECT_CONTEXT.md`, `docs/PROGRESS.md`) |
+| **Pre-Work Safety Audit & Plan Gate** | `skills/brain-safety-plan/SKILL.md` |
 | **Mentor / Teaching / Tradeoffs** | `skills/brain-mentor/SKILL.md` |
 | **Workflow & Milestone Planning** | `skills/genz/SKILL.md`, plus optional `gsd-core`, `superpowers`, `gstack` |
 | **System Design & Business Solutions** | `skills/brain-architect-system/SKILL.md`, `references/stacks/devops-saas.md`, `notion` (if connected) |

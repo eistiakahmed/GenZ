@@ -1,6 +1,6 @@
 {
   "name": "@eistiakahmed/genz",
-  "version": "2.0.0",
+  "version": "2.1.0",
   "description": "GenZ: Unified engineering brain skill & plugin bundle for Antigravity, Claude Code, Codex, and Cursor.",
   "type": "module",
   "license": "MIT",
@@ -48,6 +48,6 @@
     "!**/*.pyo"
   ],
   "scripts": {
-    "test": "node --test tests/test_cli.mjs && python3 -m unittest discover -s tests -p \"test_*.py\" -v"
+    "test": "node --test tests/test_*.mjs && python3 -B -m unittest discover -s tests -p \"test_*.py\" -v"
   }
 }

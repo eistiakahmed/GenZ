@@ -67,7 +67,52 @@ Whenever legacy code is discovered:
 
 ---
 
-## 5. 10-Subagent Documentation Responsibilities
+## 5. Per-Project Persistent Context & Daily Progress Docs
+
+To prevent repeated full-repository rescans (saving quota) and protect production business logic across sessions, every project can be initialized with `npx -y @eistiakahmed/genz init` and maintained via `skills/brain-project-sync/SKILL.md`:
+
+### `docs/PROJECT_CONTEXT.md` (Living Business & Architecture Truth)
+```markdown
+# Project Context
+
+## 1. Confirmed Business Logic & Domain Rules
+- Actors, permissions, core workflows, pricing/state transitions confirmed by the developer
+
+## 2. Production Invariants (Do Not Break)
+- Live endpoints, DB contracts, webhooks, external SLAs
+
+## 3. Architecture & File Map
+- Key entrypoints, services, schemas, tests (so agents open only relevant files)
+
+## 4. Active Rules & Subagent Focus
+- Project constraints, coding conventions, companion plugins used here
+```
+
+### `docs/PROGRESS.md` (Daily Tracking & Shift Handoff)
+```markdown
+# Project Progress
+
+Last Updated: YYYY-MM-DD
+
+## Completed Today
+- [x] Finished item (files + verification command)
+
+## In Progress
+- [ ] Active item and exact current step
+
+## Remaining / Next Session
+- [ ] Queued item for tomorrow
+
+## Incoming / Backlog
+- [ ] New client or developer tasks logged mid-day
+
+## Key Decisions
+- Approved Option A/B rationale and constraints
+```
+
+---
+
+## 6. 10-Subagent Documentation Responsibilities
 
 | Subagent | Documentation Duty |
 | :--- | :--- |

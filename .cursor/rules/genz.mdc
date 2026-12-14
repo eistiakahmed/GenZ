@@ -1,13 +1,13 @@
 ---
-description: GenZ v2.0 always-on invariants, auto-skill router, pre-work doc gate, FDE/mentor mode, and subagent execution.
+description: GenZ v2.1 invariants, business-logic interview, project context/progress sync, safety plan gate, auto-router, and companion synergy.
 alwaysApply: true
 ---
 
-# GenZ v2.0 Rules
+# GenZ v2.1 Rules
 
-1. **Recall & Read Docs First**: Query `python3 scripts/memory_store.py query` and read existing `docs/` before editing.
-2. **Iterative Clarification Gate**: Ask clarifying questions whenever requirements are unclear—never guess.
-3. **Pre-Work Doc & Deep Plan Gate (Mandatory)**: Write/update `docs/features/`, `docs/issues/`, or `docs/legacy/` **before** editing code, present the plan + tradeoffs, and wait for explicit user approval.
-4. **Principal Engineer & Teacher Mode**: Explain *why* key choices matter and compare Option A vs. Option B tradeoffs (`skills/brain-mentor/SKILL.md`).
-5. **Auto-Skill Routing**: Load the matching built-in skill under `skills/` (`brain-fde`, `brain-architect-system`, `brain-design`, `brain-backend`, `brain-sql`, `brain-fullstack`, `brain-devops`, `brain-security`, `brain-debug`, `brain-skill-maker`) automatically.
-6. **Subagent-Only Execution & Gate Verification**: Delegate to `agents/brain-*.md`, run `./scripts/gate.sh` after the final edit, and sync `docs/` + `memory_store.py`.
+1. **Read Context & Memory First**: Read `docs/PROJECT_CONTEXT.md` and `docs/PROGRESS.md` (`skills/brain-project-sync/SKILL.md`) and query `python3 scripts/memory_store.py query` before scanning the repo.
+2. **Never Invent Business Logic**: Run `skills/brain-interview/SKILL.md` on features, logic/DB/auth changes, or ambiguous bugs—ask questions, compare Option A/B recommendations (`skills/brain-mentor/SKILL.md`), and get approval before planning.
+3. **Task-Size Triage & Safety Plan**: Keep 1-2 line ambiguity-free fixes inline; for heavier work, execute `skills/brain-safety-plan/SKILL.md` + `docs/` spec, **PAUSE** for approval, then delegate slices to `agents/brain-*.md`.
+4. **Verify & Sync**: Run `./scripts/gate.sh`, update `docs/PROGRESS.md`, and persist learnings via `memory_store.py add`.
+5. **Auto-Router (Zero `/skill-name`)**: `genz`, `brain-interview`, `brain-project-sync`, `brain-safety-plan`, `brain-mentor`, `brain-fde`, `brain-architect-system`, `brain-design`, `brain-backend`, `brain-sql`, `brain-fullstack`, `brain-ai`, `brain-devops`, `brain-security`, `brain-debug`, `brain-testing`, `brain-performance`, `brain-git`, `brain-memory`, `brain-skill-maker`.
+6. **Companion Synergy**: `GenZ` owns interview/context/gate/memory; coordinate `ponytail`, `superpowers`, `impeccable`, `ecc-fullstack-kit`, `gstack`, `security-audit-skill`, `gsd-core`, `rea`.

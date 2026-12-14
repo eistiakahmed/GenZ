@@ -9,6 +9,8 @@ const REPO = path.resolve(__dirname, "..");
 
 const EXPECTED_SKILLS = [
   "genz",
+  "brain-interview",
+  "brain-project-sync",
   "brain-safety-plan",
   "brain-mentor",
   "brain-fde",
@@ -78,4 +80,28 @@ test("All 10 specialized subagent definitions exist with valid YAML frontmatter"
     assert.match(content, /^---\r?\nname:\s*\S+/m, `Missing frontmatter name in ${agentFile}`);
     assert.match(content, /^description:\s*.+/m, `Missing frontmatter description in ${agentFile}`);
   }
+});
+
+test("README.md contains zero em-dashes or en-dashes", () => {
+  const readme = fs.readFileSync(path.join(REPO, "README.md"), "utf-8");
+  assert.ok(!readme.includes("\u2014"), "README.md must not contain em-dash (U+2014)");
+  assert.ok(!readme.includes("\u2013"), "README.md must not contain en-dash (U+2013)");
+});
+
+test("All entrypoints route all 20 built-in skills and rules/AGENTS.md stays compact", () => {
+  const entrypoints = [
+    path.join("rules", "AGENTS.md"),
+    "AGENTS.md",
+    "CLAUDE.md",
+    path.join(".cursor", "rules", "genz.mdc"),
+    path.join("skills", "genz", "SKILL.md"),
+  ];
+  for (const rel of entrypoints) {
+    const text = fs.readFileSync(path.join(REPO, rel), "utf-8");
+    for (const skill of EXPECTED_SKILLS) {
+      assert.ok(text.includes(skill), `${rel} is missing built-in skill ${skill}`);
+    }
+  }
+  const rulesSize = fs.statSync(path.join(REPO, "rules", "AGENTS.md")).size;
+  assert.ok(rulesSize < 2200, `rules/AGENTS.md exceeded 2200 bytes (${rulesSize})`);
 });
