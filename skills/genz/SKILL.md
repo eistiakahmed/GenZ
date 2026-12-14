@@ -41,21 +41,24 @@ If an unfamiliar framework, API, or error blocks progress, never guess or give u
 
 The user does **not** need to type `/skill-name`. Automatically infer the required domain from the user's prompt and read/apply the corresponding `SKILL.md` directly (see `docs/INSTALLED_SKILLS_INDEX.md` for the full catalog):
 
-| Domain | Installed Plugin / Skill to Delegate To |
+| Domain | Built-In GenZ Skill & Optional Companions |
 | :--- | :--- |
-| **Workflow & Milestone Planning** | `gsd-core` (`gsd-spec-phase`, `gsd-plan-phase`, `gsd-execute-phase`), `superpowers` (`brainstorming`, `writing-plans`, `subagent-driven-development`), `gstack` (`office-hours`, `plan-eng-review`, `autoplan`) |
-| **System Design & Business Solutions** | `brain-architect-system`, `references/stacks/devops-saas.md`, `notion` (if connected) |
-| **FDE Rapid Client Delivery** | `brain-fde`, `references/stacks/fde-delivery.md` |
-| **Figma / UI-First Design** | `brain-design`, `uizze` (`ui-design`, `image-to-ui`, `anti-ui-slop`), `unslop`, `impeccable`, `ui-ux-pro-max`, `shadcn-ui`, `interfaces-dev` |
-| **Codebase Graph & Impact** | `gitnexus` (`gitnexus-exploring`, `gitnexus-impact-analysis`, `gitnexus-debugging`, `gitnexus-taint-analysis`, `gitnexus-refactoring`) |
-| **MERN / Next.js / TypeScript** | `references/stacks/mern-nextjs.md`, `ecc-fullstack-kit` (`nextjs-turbopack`, `react-patterns`, `nestjs-patterns`, `prisma-patterns`, `postgres-patterns`) |
-| **Python / FastAPI / AI & LLM** | `references/stacks/python-ai.md`, `ecc-fullstack-kit` (`fastapi-patterns`, `python-patterns`, `python-testing`), `data-agent-kit-plugin` (`ml-best-practices`) |
-| **Laravel, .NET & Rust** | `references/stacks/laravel-dotnet-rust.md` |
-| **Mobile (Flutter / React Native / Swift)** | `references/stacks/flutter-mobile.md`, `ecc-fullstack-kit` (`dart-flutter-patterns`, `flutter-dart-code-review`, `react-native-patterns`), `emilkowalski-design` (`animate-expo`, `mobile-native`, `write-swift`) |
-| **DevOps, Cloud & SaaS** | `references/stacks/devops-saas.md`, `ecc-fullstack-kit` (`docker-patterns`, `deployment-patterns`, `redis-patterns`) |
-| **Motion, Visuals & Demos** | `emilkowalski-design` (`animate`, `choreograph`, `gestures`, `animation-performance`), `dimensional-drawing`, `stageshow`, `tastemaker`, `anthropic-design-visual` (`canvas-design`, `algorithmic-art`, `theme-factory`) |
-| **Testing, Browser QA & Debugging** | `superpowers` (`systematic-debugging`, `test-driven-development`), `anthropic-skills-kit` (`webapp-testing`), `chrome-devtools-plugin` (`chrome-devtools`, `debug-optimize-lcp`, `memory-leak-debugging`, `a11y-debugging`), `gstack` (`qa`, `investigate`, `benchmark`) |
-| **Minimal Diffs, Security & Shipping** | `ponytail` (`ponytail`, `ponytail-review`, `ponytail-audit`), `security-audit-skill` (`security-audit`), `gstack` (`cso`, `review`, `ship`, `land-and-deploy`), `gravitas-native` (`gravitas-highstakes`) |
+| **Mentor / Teaching / Tradeoffs** | `skills/brain-mentor/SKILL.md` |
+| **Workflow & Milestone Planning** | `skills/genz/SKILL.md`, plus optional `gsd-core`, `superpowers`, `gstack` |
+| **System Design & Business Solutions** | `skills/brain-architect-system/SKILL.md`, `references/stacks/devops-saas.md`, `notion` (if connected) |
+| **FDE Rapid Client Delivery (GSDC)** | `skills/brain-fde/SKILL.md`, `references/stacks/fde-delivery.md` |
+| **Frontend & Figma-to-UI Craft** | `skills/brain-design/SKILL.md`, plus optional `uizze`, `unslop`, `impeccable`, `ui-ux-pro-max`, `shadcn-ui`, `interfaces-dev` |
+| **Backend & APIs** | `skills/brain-backend/SKILL.md`, plus optional `ecc-fullstack-kit` (`api-design`, `backend-patterns`, `hexagonal-architecture`) |
+| **SQL & Database Engineering** | `skills/brain-sql/SKILL.md`, plus optional `postgres-patterns`, `prisma-patterns`, `database-migrations` |
+| **Codebase Graph & Impact** | `gitnexus` (`gitnexus-exploring`, `gitnexus-impact-analysis`, `gitnexus-debugging`, `gitnexus-taint-analysis`) or `rg` fallback |
+| **MERN / Next.js / TypeScript** | `skills/brain-fullstack/SKILL.md`, `references/stacks/mern-nextjs.md` |
+| **Python / FastAPI / AI & LLM** | `skills/brain-fullstack/SKILL.md`, `references/stacks/python-ai.md` |
+| **Laravel, .NET & Rust** | `skills/brain-fullstack/SKILL.md`, `references/stacks/laravel-dotnet-rust.md` |
+| **Mobile (Flutter / React Native / Swift)** | `skills/brain-fullstack/SKILL.md`, `references/stacks/flutter-mobile.md` |
+| **DevOps, Cloud & SaaS** | `skills/brain-devops/SKILL.md`, `references/stacks/devops-saas.md` |
+| **Security & Compliance** | `skills/brain-security/SKILL.md`, plus optional `security-audit`, `gstack` (`cso`) |
+| **Debugging, TDD & Code Review** | `skills/brain-debug/SKILL.md`, plus optional `ponytail`, `systematic-debugging`, `webapp-testing` |
+| **Docs Crawler & Auto-Skill Maker** | `skills/brain-skill-maker/SKILL.md`, `scripts/doc_crawler.py` |
 | **SEO & Growth** | `claude-seo` (`seo-audit`, `seo-technical`, `seo-schema`, `seo-geo`, `seo-page`) |
 | **GCP Data & Analytics** | `data-agent-kit-plugin` (`bigquery-*`, `gcp-dataflow`, `gcp-spark`, `dbt-bigquery`, `google-cloud-storage-*`) |
 | **Reverse Engineering & Docs** | `rea` (`reverse-engineer-anything`), `notion`, `google-antigravity-sdk`, `google-developer-knowledge` |

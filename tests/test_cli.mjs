@@ -51,6 +51,12 @@ test("CLI learn --help prints usage and exits 0", () => {
   assert.match(res.stdout, /Generate a GenZ SKILL\.md/);
 });
 
+test("CLI crawl --help prints usage and exits 0", () => {
+  const res = spawnSync("node", [CLI, "crawl", "--help"], { encoding: "utf-8" });
+  assert.equal(res.status, 0, res.stderr);
+  assert.match(res.stdout, /Crawl multi-page documentation/);
+});
+
 test("PreToolUse hook blocks destructive rm -rf / and allows safe commands", () => {
   const hook = path.resolve(__dirname, "..", "scripts", "hooks", "pre_tool.sh");
   const blocked = spawnSync("bash", [hook], {

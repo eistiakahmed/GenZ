@@ -46,7 +46,8 @@ Commands:
                      Targets: ${VALID_TARGETS.join(" | ")}
   setup [--dry-run]  Check & auto-install supported companion tools (gitnexus)
   gate [dir]         Run universal quality gate (lint, typecheck, tests, secrets)
-  learn <url>        Generate a new SKILL.md from a documentation URL
+  crawl <url>        Crawl multi-page docs & auto-generate a registered SKILL.md
+  learn <url>        Generate a new SKILL.md from a single documentation URL
   memory <args...>   Run persistent memory CLI (add | query | list)
   doctor             Check Node, Python 3, gitnexus, and agent directories
   help               Show this help message
@@ -212,6 +213,8 @@ if (cmd === "install") {
   const gateScript = path.join(REPO_DIR, "scripts", "gate.sh");
   const res = spawnSync("bash", [gateScript, args[1] || process.cwd()], { stdio: "inherit" });
   process.exit(res.status ?? 1);
+} else if (cmd === "crawl") {
+  runPythonScript(path.join("scripts", "doc_crawler.py"), args.slice(1));
 } else if (cmd === "learn") {
   runPythonScript(path.join("scripts", "skill_from_url.py"), args.slice(1));
 } else if (cmd === "memory") {

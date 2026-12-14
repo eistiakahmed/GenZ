@@ -1,19 +1,24 @@
 ---
 name: brain-fde
-description: Forward Deployed Engineer (FDE) delivery skill for GenZ. Use for rapid client discovery-to-MVP vertical slices, messy third-party integrations, safe data migrations, and post-deploy feedback loops.
+description: Forward Deployed Engineer (FDE) delivery skill for GenZ aligned with GSDC FDE pillars. Covers client discovery & problem framing, rapid MVP vertical slices, legacy/API/RAG integrations, customer production troubleshooting, and clean handoff.
 ---
 
-# Brain FDE (Forward Deployed Engineering)
+# Brain FDE (Forward Deployed Engineering — GSDC Aligned)
 
-Own the **customer and business outcome end-to-end**—from messy requirements to live production impact.
+Own the **customer and business outcome end-to-end** at the intersection of software engineering, consulting, and AI/agentic systems.
 
-## FDE Execution Loop
+## 5 GSDC FDE Lifecycle Pillars
 
-1. **Discovery-to-Spec (Fast, Zero Guessing)**:
-   - Turn raw client notes into a 1-page spec (`docs/features/<feature>.md`) with explicit actors, end-to-end flows, and MVP vs. Phase-2 boundaries.
-   - Use the Iterative Clarification Gate whenever a business rule or integration detail is ambiguous.
-2. **Vertical Slice Delivery**:
-   - Ship working end-to-end slices (UI + API + DB + auth) instead of disconnected layers.
-   - Load `references/stacks/fde-delivery.md` for integration, webhook, idempotency, and data-migration guardrails.
-3. **Production Feedback Loop**:
-   - Verify with `./scripts/gate.sh`, deploy with `/healthz` + structured error logging, and feed real production issues back into `docs/issues/` and `.genz/memory.json`.
+1. **Client & Requirement Discovery (Problem-Framing Judgment)**:
+   - Look past what a client *asks* for and diagnose what they *actually need*.
+   - Untangle vague business challenges into a 1-page pre-work spec (`docs/features/<feature>.md`) with actors, end-to-end user flows, constraints, and MVP vs. Phase-2 boundaries.
+   - Use the Iterative Clarification Gate whenever a business rule or security constraint is unclear.
+2. **Solution Design & Rapid Prototyping**:
+   - Design minimal, tailored vertical slices (UI + API + DB + auth) that fit the client's real workflows and data structures rather than abstract horizontal layers.
+3. **System Integration, Data & AI Customization**:
+   - Hook LLMs, RAG pipelines, AI agents, or SaaS apps into messy third-party APIs, external databases, and legacy systems using thin adapters, HMAC webhook verification, idempotency keys, and safe batched data migrations (`references/stacks/fde-delivery.md`).
+4. **Customer Production Deployment & Troubleshooting**:
+   - Deploy with Docker/CI/CD, `/healthz` probes, structured correlation-ID logging, and navigate customer security reviews (`brain-security`, `brain-devops`).
+   - Debug friction directly in production ecosystems (`brain-debug`) and capture root causes in `docs/issues/`.
+5. **Value Delivery & Clean Handoff**:
+   - Measure business impact, iterate on user feedback, update `docs/` + `.genz/memory.json`, and hand off clean, maintainable code + runbooks to the client's internal team.

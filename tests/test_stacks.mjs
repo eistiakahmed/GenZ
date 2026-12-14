@@ -9,11 +9,18 @@ const REPO = path.resolve(__dirname, "..");
 
 const EXPECTED_SKILLS = [
   "genz",
-  "brain-design",
-  "brain-architect-system",
+  "brain-mentor",
   "brain-fde",
-  "brain-memory",
+  "brain-architect-system",
+  "brain-design",
+  "brain-backend",
+  "brain-sql",
   "brain-fullstack",
+  "brain-devops",
+  "brain-security",
+  "brain-debug",
+  "brain-memory",
+  "brain-skill-maker",
 ];
 
 const EXPECTED_STACKS = [

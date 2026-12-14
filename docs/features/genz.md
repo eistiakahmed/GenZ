@@ -1,75 +1,58 @@
-# GenZ — Feature Specification
+# GenZ v2.0 — Feature Specification
 
 ## 1. Overview
 
-`genz` is an Antigravity plugin & cross-agent skill bundle that unifies four core engineering pillars into a single, non-conflicting workflow:
-1. **Codebase Intelligence & Impact Analysis**
-2. **Deep Plan Gate + Subagent-Only Execution Pipeline**
-3. **Persistent Cross-Session Memory**
-4. **Full-Stack Backend & UI/UX Architecture Routing**
+`GenZ v2.0` is a self-contained, cross-agent engineering brain for **Antigravity**, **Claude Code**, **OpenAI Codex**, and **Cursor**. It ships **12 built-in production skills**, **10 specialized subagent roles**, **6 progressive-disclosure stack playbooks**, an **Always-On Auto-Router + Principal Engineer/Teacher persona**, **deterministic lifecycle hooks & quality gates**, **SQLite FTS5 persistent memory**, and a **Multi-Page Documentation Crawler & Auto-Skill Maker**.
 
 ---
 
 ## 2. State Machine
 
 ```text
-[RECALL_MEMORY] -> [IMPACT_ANALYSIS] -> [PLAN_AND_APPROVE] -> [IMPLEMENT_AND_TEST] -> [REVIEW_AND_VERIFY] -> [CAPTURE_MEMORY]
+[READ_DOCS & RECALL_MEMORY] -> [CLARIFY_IF_AMBIGUOUS] -> [IMPACT_ANALYSIS] -> [PRE_WORK_DOC & DEEP_PLAN] -> [USER_APPROVAL] -> [SUBAGENT_BUILD & TEST] -> [GATE_AND_REVIEW] -> [POST_WORK_DOC & MEMORY]
 ```
 
 | State | Responsibility | Primary Tool / Asset |
 | :--- | :--- | :--- |
-| `RECALL_MEMORY` | Load relevant project/global decisions & past bug root causes | `scripts/memory_store.py query` |
-| `IMPACT_ANALYSIS` | Map callers, dependents, and blast radius before editing | `gitnexus impact` or `rg` fallback |
-| `PLAN_AND_APPROVE` | Produce file-level architectural plan & **stop for explicit user approval** | `Brain Architect` / `genz` skill |
-| `IMPLEMENT_AND_TEST` | Delegate modular changes & tests to subagents with `ponytail` minimal diffs | `Brain Implementer` / `workflows/genz_pipeline.py` |
-| `REVIEW_AND_VERIFY` | Audit diff for security, edge cases, dead code & test pass (`gstack` + `ponytail`) | `Brain Reviewer` |
-| `CAPTURE_MEMORY` | Record durable decisions, patterns, or bugfixes | `scripts/memory_store.py add` |
+| `READ_DOCS & RECALL_MEMORY` | Read `docs/` and query `.genz/memory.json` (SQLite FTS5) | `scripts/memory_store.py query` |
+| `CLARIFY_IF_AMBIGUOUS` | Keep asking targeted questions until requirements are 100% clear | `rules/AGENTS.md` |
+| `IMPACT_ANALYSIS` | Map callers, dependents, and blast radius before editing | `gitnexus impact` or `rg` |
+| `PRE_WORK_DOC & DEEP_PLAN` | Write/update `docs/features/`, `docs/issues/`, or `docs/legacy/` **before coding** and present architectural plan + tradeoffs | `docs/DOCUMENTATION_STANDARD.md`, `brain-mentor` |
+| `USER_APPROVAL` | Hard stop until explicit user approval | `rules/AGENTS.md` |
+| `SUBAGENT_BUILD & TEST` | Delegate implementation & tests to subagents with minimal diffs | `agents/brain-*.md`, `workflows/genz_pipeline.py` |
+| `GATE_AND_REVIEW` | Run `./scripts/gate.sh` + security/diff review | `scripts/gate.sh`, `brain-security`, `brain-reviewer` |
+| `POST_WORK_DOC & MEMORY` | Sync final paths/evidence to `docs/` and save learnings | `scripts/memory_store.py add` |
 
 ---
 
-## 3. Memory Store Schema (`version: 1`)
+## 3. Built-In Skills (12 Self-Contained Skills)
 
-File location:
-- **Project scope** (default): `<cwd>/.genz/memory.json` (with legacy `.coding-brain/memory.json` fallback)
-- **Global scope**: `~/.genz/memory.json` (with legacy `~/.coding-brain/memory.json` fallback)
-
-```json
-{
-  "version": 1,
-  "entries": [
-    {
-      "id": "a1b2c3d4e5f6",
-      "kind": "decision | bugfix | pattern | architecture",
-      "title": "Concise title (<= 120 chars)",
-      "summary": "Detailed rationale, root cause, or pattern",
-      "tags": ["tag1", "tag2"],
-      "files": ["relative/path.py"],
-      "created_at": "2026-12-08T13:45:00Z"
-    }
-  ]
-}
-```
-
-### Error Boundaries & Concurrency
-- **Invalid inputs**: `kind` must be one of `decision`, `bugfix`, `pattern`, `architecture`; `title` and `summary` must be non-empty.
-- **Corrupted JSON**: Raises a descriptive `ValueError` with the file path rather than silently overwriting existing data.
-- **Crash & concurrency safety**: Acquires an advisory lock (`fcntl.flock` on POSIX, `msvcrt.locking` on Windows) around read-modify-write cycles, writes to a sibling temporary file, flushes with `os.fsync()`, and atomically replaces via `os.replace()`.
-- **Missing `gitnexus` index**: Workflows fall back to `rg` symbol search without failing.
+1. `genz` — Master orchestrator & 10-subagent team coordinator
+2. `brain-mentor` — Principal Engineer & Teacher Mode (explains *why*, compares tradeoffs, teaches concepts, challenges bad assumptions)
+3. `brain-fde` — GSDC Forward Deployed Engineer (Discovery, Prototyping, Legacy/API/RAG Integration, Production Troubleshooting, Value Delivery & Handoff)
+4. `brain-architect-system` — System Design, Scalability & Business Solutions (Capacity, Load Balancing, Caching, Sharding, Queues, Multi-Tenancy, SDLC)
+5. `brain-design` — Frontend & UI/UX Craft (Figma-to-Code, Tokens, WCAG 2.2 Accessibility, Motion, Anti-Slop, Real UI States)
+6. `brain-backend` — Backend & API Engineering (REST/GraphQL/gRPC, Clean/Hexagonal Architecture, Validation, Caching, Queues)
+7. `brain-sql` — Database & SQL Engineering (1NF–3NF, Indexing B-Tree/GIN/BRIN, `EXPLAIN ANALYZE`, ACID/Locking, Zero-Downtime Migrations, N+1 Elimination)
+8. `brain-fullstack` — Full-Stack Vertical Slices (MERN/Next.js, Python/FastAPI/AI, Flutter, Laravel/.NET/Rust)
+9. `brain-devops` — DevOps, Cloud & SRE (Multi-Stage Docker, CI/CD, Nginx, `/healthz`, Observability, Zero-Downtime Rollouts)
+10. `brain-security` — Security & Compliance (OWASP Top 10, STRIDE, Auth/RBAC/JWT, SSRF/SQLi/XSS/Prompt-Injection Boundaries, Secrets Audit)
+11. `brain-debug` — Systematic Debugging, TDD & Code Review (Reproduce → Root Cause → Failing Test → Minimal Fix → Verify)
+12. `brain-memory` & `brain-skill-maker` — Persistent SQLite FTS5 Memory + Multi-Page Docs Crawler & Auto-Skill Maker
 
 ---
 
-## 4. Universal Cross-Agent Support
+## 4. Multi-Page Docs Crawler & Auto-Skill Maker (`scripts/doc_crawler.py`)
 
-- **Instruction Entrypoints**: `AGENTS.md` (universal), `CLAUDE.md` (Claude Code), `.cursor/rules/genz.mdc` (Cursor), `rules/AGENTS.md` (Antigravity plugin).
-- **Installer**: `scripts/install.sh` links skills/plugins into `~/.gemini/config/plugins/genz`, `~/.agents/skills/`, `~/.claude/skills/`, `~/.codex/skills/`, or `.cursor/rules/`.
-- **NPX Package (`@eistiakahmed/genz`)**: `package.json` + `bin/cli.mjs` provide zero-dependency `install`, `setup`, `memory`, and `doctor` subcommands via `npx`. Copies files on `install` so ephemeral `npx` cache cleanups never leave broken symlinks (pure skills + CLI, no MCP server required).
+- **CLI Contract**: `npx -y @eistiakahmed/genz crawl <url> [--name <slug>] [--max-pages 10] [--max-depth 2] [--out-dir .] [--register]`
+- **SSRF Protection**: Only `http://` / `https://` URLs; resolves DNS and blocks loopback, private, link-local, and reserved IPs on every crawled URL.
+- **Discovery**: Supports `sitemap.xml` URLs and same-origin HTML `<a href>` BFS crawling up to `--max-pages` and `--max-depth`.
+- **Auto-Registration (`--register`)**: Appends the newly created skill entry to `skills/genz/SKILL.md` so the auto-router discovers it immediately.
 
 ---
 
-## 5. Tradeoffs & Decisions
+## 5. Memory Store & Error Boundaries
 
-- **Zero-dependency Python stdlib (`sqlite3` FTS5 + JSON) for `memory_store.py`**: Combines human-readable JSON with BM25-ranked SQLite FTS5 indexing out-of-the-box on any machine without `pip install`.
-- **Deterministic Shell Guardrails (`hooks.json` + `scripts/gate.sh`)**: Blocks destructive shell commands on `PreToolUse`, syntax-checks edited files on `PostToolUse`, and auto-detects project stacks in `gate.sh`.
-- **Doc-to-Skill Scaffolding (`scripts/skill_from_url.py`)**: SSRF-safe HTML extractor that generates `skills/<name>/SKILL.md` from public documentation URLs.
-- **Symlinked Plugin Source**: Keeping the repo in `~/.gemini/antigravity/scratch/coding-brain` and symlinking to `~/.gemini/config/plugins/genz` allows clean Git version control and live Antigravity loading simultaneously.
-- **Hard Plan Gate + Subagent Execution**: Enforced in `rules/AGENTS.md`, `AGENTS.md`, `CLAUDE.md`, `.cursor/rules/genz.mdc`, and `skills/genz/SKILL.md` so no agent edits code without an approved plan.
+- **Locations**: `<cwd>/.genz/memory.json` (project) or `~/.genz/memory.json` (global), with legacy `.coding-brain/memory.json` read fallback.
+- **Safety**: Exclusive advisory lock (`fcntl.flock` on POSIX, `msvcrt.locking` on Windows), atomic temp-file + `os.fsync()` + `os.replace()`, paired with SQLite FTS5 (`memory.db`) BM25 search.
+- **Always-On Auto-Router**: Compact intent → built-in skill path table embedded directly in `rules/AGENTS.md`, `AGENTS.md`, `CLAUDE.md`, and `.cursor/rules/genz.mdc`.
