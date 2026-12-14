@@ -25,7 +25,7 @@
 
 ---
 
-## 3. Built-In Skills (12 Self-Contained Skills)
+## 3. Built-In Skills (18 Self-Contained Skills)
 
 1. `genz` — Master orchestrator & 10-subagent team coordinator
 2. `brain-mentor` — Principal Engineer & Teacher Mode (explains *why*, compares tradeoffs, teaches concepts, challenges bad assumptions)
@@ -38,8 +38,13 @@
 9. `brain-devops` — DevOps, Cloud & SRE (Multi-Stage Docker, CI/CD, Nginx, `/healthz`, Observability, Zero-Downtime Rollouts)
 10. `brain-security` — Security & Compliance (OWASP Top 10, STRIDE, Auth/RBAC/JWT, SSRF/SQLi/XSS/Prompt-Injection Boundaries, Secrets Audit)
 11. `brain-debug` — Systematic Debugging, TDD & Code Review (Reproduce → Root Cause → Failing Test → Minimal Fix → Verify)
-12. `brain-memory` & `brain-skill-maker` — Persistent SQLite FTS5 Memory + Multi-Page Docs Crawler & Auto-Skill Maker
-13. `brain-safety-plan` — Strict 3-Step Pre-Implementation Codebase Audit, Regression Risk Report & Non-Breaking Plan Barrier (PAUSE & WAIT for "Proceed" / "Approved")
+12. `brain-memory` — Persistent SQLite FTS5 Memory
+13. `brain-skill-maker` — Multi-Page Docs Crawler & Auto-Skill Maker
+14. `brain-safety-plan` — Strict 3-Step Pre-Implementation Codebase Audit, Regression Risk Report & Non-Breaking Plan Barrier (PAUSE & WAIT for "Proceed" / "Approved")
+15. `brain-testing` — Unit, Integration, API Contract, Playwright E2E, Load Testing & Flaky-Test Prevention
+16. `brain-performance` — Core Web Vitals (LCP/CLS/INP), React/Next.js Profiling, p95/p99 Latency Budgets, OpenTelemetry & Memory-Leak Debugging
+17. `brain-ai` — AI/LLM & RAG Engineering (Chunking, Hybrid Retrieval, Structured Tool-Calling, Evals, Cost/Latency Routing & Prompt-Injection Guardrails)
+18. `brain-git` — Git Worktrees, Atomic Conventional Commits, Safe Reverts/Rollbacks, PR Checklists & Semantic Releases
 
 ---
 

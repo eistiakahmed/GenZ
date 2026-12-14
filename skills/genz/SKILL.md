@@ -58,6 +58,10 @@ The user does **not** need to type `/skill-name`. Automatically infer the requir
 | **DevOps, Cloud & SaaS** | `skills/brain-devops/SKILL.md`, `references/stacks/devops-saas.md` |
 | **Security & Compliance** | `skills/brain-security/SKILL.md`, plus optional `security-audit`, `gstack` (`cso`) |
 | **Debugging, TDD & Code Review** | `skills/brain-debug/SKILL.md`, plus optional `ponytail`, `systematic-debugging`, `webapp-testing` |
+| **Testing, E2E & Load QA** | `skills/brain-testing/SKILL.md`, plus optional `webapp-testing`, `playwright-cli`, `gstack` (`qa`) |
+| **Performance & Observability** | `skills/brain-performance/SKILL.md`, plus optional `chrome-devtools-plugin` (`debug-optimize-lcp`, `memory-leak-debugging`) |
+| **AI, LLM & RAG Engineering** | `skills/brain-ai/SKILL.md`, `references/stacks/python-ai.md` |
+| **Git, Worktrees & Releases** | `skills/brain-git/SKILL.md`, plus optional `superpowers` (`using-git-worktrees`, `finishing-a-development-branch`) |
 | **Docs Crawler & Auto-Skill Maker** | `skills/brain-skill-maker/SKILL.md`, `scripts/doc_crawler.py` |
 | **SEO & Growth** | `claude-seo` (`seo-audit`, `seo-technical`, `seo-schema`, `seo-geo`, `seo-page`) |
 | **GCP Data & Analytics** | `data-agent-kit-plugin` (`bigquery-*`, `gcp-dataflow`, `gcp-spark`, `dbt-bigquery`, `google-cloud-storage-*`) |

@@ -49,7 +49,7 @@ if find . -maxdepth 3 -name "*.py" -not -path "*/.git/*" -not -path "*/node_modu
   fi
   if find tests -maxdepth 2 -name "test_*.py" 2>/dev/null | grep -q .; then
     step "Running Python unittest"
-    python3 -m unittest discover -s tests -p "test_*.py" -v || FAIL=1
+    python3 -B -m unittest discover -s tests -p "test_*.py" -v || FAIL=1
   elif command -v pytest >/dev/null 2>&1; then
     step "Running pytest"
     pytest -q || FAIL=1

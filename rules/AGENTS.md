@@ -29,5 +29,9 @@ Automatically read and apply the matching built-in skill under `~/.gemini/config
 | **Docker / CI-CD / Nginx / cloud / SRE** | `skills/brain-devops/SKILL.md` + `references/stacks/devops-saas.md` |
 | **Security / OWASP / STRIDE / auth / secrets** | `skills/brain-security/SKILL.md` |
 | **Bug / failing test / TDD / code review** | `skills/brain-debug/SKILL.md` |
+| **Testing / Playwright E2E / load / QA** | `skills/brain-testing/SKILL.md` |
+| **Performance / CWV / profiling / OTel** | `skills/brain-performance/SKILL.md` |
+| **AI / LLM / RAG / evals / prompt safety** | `skills/brain-ai/SKILL.md` |
+| **Git / worktrees / PR / semantic release** | `skills/brain-git/SKILL.md` |
 | **Cross-session memory** | `skills/brain-memory/SKILL.md` |
 | **Crawl docs URL / create new skill** | `skills/brain-skill-maker/SKILL.md` |

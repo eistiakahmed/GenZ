@@ -42,7 +42,10 @@
     "CLAUDE.md",
     "README.md",
     "CONTRIBUTING.md",
-    "LICENSE"
+    "LICENSE",
+    "!**/__pycache__/**",
+    "!**/*.pyc",
+    "!**/*.pyo"
   ],
   "scripts": {
     "test": "node --test tests/test_cli.mjs && python3 -m unittest discover -s tests -p \"test_*.py\" -v"

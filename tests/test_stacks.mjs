@@ -20,6 +20,10 @@ const EXPECTED_SKILLS = [
   "brain-devops",
   "brain-security",
   "brain-debug",
+  "brain-testing",
+  "brain-performance",
+  "brain-ai",
+  "brain-git",
   "brain-memory",
   "brain-skill-maker",
 ];
