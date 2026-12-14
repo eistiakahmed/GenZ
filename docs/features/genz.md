@@ -39,6 +39,7 @@
 10. `brain-security` — Security & Compliance (OWASP Top 10, STRIDE, Auth/RBAC/JWT, SSRF/SQLi/XSS/Prompt-Injection Boundaries, Secrets Audit)
 11. `brain-debug` — Systematic Debugging, TDD & Code Review (Reproduce → Root Cause → Failing Test → Minimal Fix → Verify)
 12. `brain-memory` & `brain-skill-maker` — Persistent SQLite FTS5 Memory + Multi-Page Docs Crawler & Auto-Skill Maker
+13. `brain-safety-plan` — Strict 3-Step Pre-Implementation Codebase Audit, Regression Risk Report & Non-Breaking Plan Barrier (PAUSE & WAIT for "Proceed" / "Approved")
 
 ---
 

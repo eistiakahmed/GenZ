@@ -9,6 +9,7 @@ const REPO = path.resolve(__dirname, "..");
 
 const EXPECTED_SKILLS = [
   "genz",
+  "brain-safety-plan",
   "brain-mentor",
   "brain-fde",
   "brain-architect-system",

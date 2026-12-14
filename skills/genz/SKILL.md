@@ -14,11 +14,11 @@ Use this skill for non-trivial feature builds, refactors, and debugging tasks.
 2. **IMPACT_ANALYSIS**:
    - If the workspace has a `.gitnexus` index, run `gitnexus impact <symbol>` or `gitnexus detect-changes`.
    - Otherwise, run `rg -n "<symbol>"` to locate all callers, tests, and config references.
-3. **PLAN_AND_APPROVE (Hard Gate)**:
+3. **PLAN_AND_APPROVE (Strict 3-Step Safety Barrier)**:
+   - Follow `skills/brain-safety-plan/SKILL.md` strictly: **Step 1** Full Codebase & Dependency Audit → **Step 2** System Impact & Regression Risk Report (Architecture Context, Touched Surfaces, Breaking Risk Assessment, Preservation Guarantee) → **Step 3** Step-by-Step Implementation Plan.
    - **Iterative Clarification**: If any requirement, business flow, or edge case is unclear, keep asking targeted clarifying questions until 100% understood—never guess.
    - Dispatch a read-only `Brain Architect` subagent (`TypeName: "research"` with `agents/brain-architect.md` role) if deep multi-file research is needed.
-   - Present a deep architectural plan: exact files to create/modify, data models, API contracts, blast radius, error boundaries, and verification commands.
-   - **STOP and wait for explicit user approval** before any code or file edits.
+   - **PAUSE & WAIT**: Do NOT edit application code until the user confirms with "Proceed", "Approved", or revision feedback.
 4. **IMPLEMENT_AND_TEST (Subagent Execution)**:
    - Delegate all code and test implementation to subagents (`TypeName: "self"` with `agents/brain-implementer.md` role via `invoke_subagent`, or parallel fan-out via `workflows/genz_pipeline.py` with `run_workflow`).
    - Enforce `ponytail` discipline: smallest complete change, zero speculative abstractions, reuse existing helpers.
