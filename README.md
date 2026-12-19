@@ -1,6 +1,6 @@
 <div align="center">
 
-<a href="https://github.com/eistiakahmed/GenZ">
+<a href="https://eistiakahmed.github.io/GenZ/">
   <img src="https://raw.githubusercontent.com/eistiakahmed/GenZ/main/assets/hero-banner.svg" alt="GenZ - Engineering Brain for AI Coding Agents" width="100%" />
 </a>
 
@@ -8,8 +8,11 @@
 <br />
 
 <p>
+  <a href="https://eistiakahmed.github.io/GenZ/">
+    <img src="https://img.shields.io/badge/website-live-4328D6?style=flat-square" alt="Live Website" />
+  </a>
   <a href="https://www.npmjs.com/package/@eistiakahmed/genz">
-    <img src="https://img.shields.io/npm/v/@eistiakahmed/genz?style=flat-square&color=4F46E5&label=npm" alt="npm version" />
+    <img src="https://img.shields.io/npm/v/@eistiakahmed/genz?style=flat-square&color=4F7CFF&label=npm" alt="npm version" />
   </a>
   <a href="https://www.npmjs.com/package/@eistiakahmed/genz">
     <img src="https://img.shields.io/npm/dt/@eistiakahmed/genz?style=flat-square&color=0EA5E9&label=downloads" alt="npm downloads" />
