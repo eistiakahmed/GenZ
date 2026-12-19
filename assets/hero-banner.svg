@@ -52,16 +52,32 @@
   <text x="64" y="20" fill="#71717A" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5">GENZ CLI  //  v2.1.0</text>
   <text x="1136" y="20" text-anchor="end" fill="#4F7CFF" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5">20 SKILLS · 10 AGENTS · MIT</text>
 
-  <!-- Right Asymmetric Grainy Violet Checkerboard -->
+  <!-- Right Asymmetric Grainy Violet Checkerboard (Subtle Animated Breathing) -->
   <g filter="url(#grain)">
-    <rect x="1056" y="42" width="92" height="40" fill="url(#gv1)"/>
-    <rect x="832" y="98" width="96" height="52" fill="url(#gv2)"/>
-    <rect x="944" y="98" width="204" height="52" fill="url(#gv1)"/>
-    <rect x="944" y="166" width="96" height="52" fill="url(#gv3)"/>
-    <rect x="1056" y="166" width="92" height="52" fill="url(#gv2)"/>
-    <rect x="720" y="234" width="96" height="52" fill="url(#gv1)"/>
-    <rect x="832" y="234" width="316" height="52" fill="url(#gv3)"/>
-    <rect x="944" y="302" width="204" height="56" fill="url(#gv1)"/>
+    <rect x="1056" y="42" width="92" height="40" fill="url(#gv1)">
+      <animate attributeName="opacity" values="0.72;1;0.72" dur="5.5s" repeatCount="indefinite"/>
+    </rect>
+    <rect x="832" y="98" width="96" height="52" fill="url(#gv2)">
+      <animate attributeName="opacity" values="0.95;0.68;0.95" dur="6.8s" repeatCount="indefinite"/>
+    </rect>
+    <rect x="944" y="98" width="204" height="52" fill="url(#gv1)">
+      <animate attributeName="opacity" values="0.78;1;0.78" dur="6.2s" begin="-1.5s" repeatCount="indefinite"/>
+    </rect>
+    <rect x="944" y="166" width="96" height="52" fill="url(#gv3)">
+      <animate attributeName="opacity" values="1;0.7;1" dur="5.9s" begin="-2.4s" repeatCount="indefinite"/>
+    </rect>
+    <rect x="1056" y="166" width="92" height="52" fill="url(#gv2)">
+      <animate attributeName="opacity" values="0.75;1;0.75" dur="7.1s" begin="-0.9s" repeatCount="indefinite"/>
+    </rect>
+    <rect x="720" y="234" width="96" height="52" fill="url(#gv1)">
+      <animate attributeName="opacity" values="0.9;0.65;0.9" dur="6.4s" begin="-3.2s" repeatCount="indefinite"/>
+    </rect>
+    <rect x="832" y="234" width="316" height="52" fill="url(#gv3)">
+      <animate attributeName="opacity" values="0.76;1;0.76" dur="5.6s" begin="-1.8s" repeatCount="indefinite"/>
+    </rect>
+    <rect x="944" y="302" width="204" height="56" fill="url(#gv1)">
+      <animate attributeName="opacity" values="1;0.72;1" dur="6.6s" begin="-2.9s" repeatCount="indefinite"/>
+    </rect>
   </g>
 
   <!-- Left 3-Line Display Headline -->

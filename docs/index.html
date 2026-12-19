@@ -286,7 +286,7 @@
     .hero-footnote a { color: var(--blue); }
     .hero-footnote a:hover { text-decoration: underline; }
 
-    /* Right Hero Grainy Violet Checkerboard */
+    /* Right Hero Grainy Violet Checkerboard + Restrained Kinetic Motion */
     .hero-right {
       border-left: 1px dashed var(--border-dashed);
       display: grid;
@@ -297,17 +297,41 @@
       position: relative;
       overflow: hidden;
     }
+    .hero-right::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      height: 120px;
+      background: linear-gradient(180deg, transparent 0%, rgba(79, 124, 255, 0.14) 50%, transparent 100%);
+      animation: gridScan 7.5s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+      pointer-events: none;
+      z-index: 2;
+    }
     .gblock {
       position: relative;
       overflow: hidden;
       background: linear-gradient(135deg, #07051a 0%, #2a18a8 52%, #4a30e8 100%);
+      background-size: 200% 200%;
+      animation: violetDrift 9s ease-in-out infinite, blockBreath 6.5s ease-in-out infinite;
+      will-change: transform, opacity, background-position;
     }
     .gblock.alt {
       background: linear-gradient(315deg, #4328d6 0%, #190e68 55%, #04030d 100%);
+      background-size: 200% 200%;
+      animation: violetDrift 11s ease-in-out infinite reverse, blockBreath 7.5s ease-in-out infinite;
     }
     .gblock.mid {
       background: linear-gradient(90deg, #05040f 0%, #3d25d6 50%, #09061f 100%);
+      background-size: 220% 220%;
+      animation: violetDrift 8.5s ease-in-out infinite, blockBreath 5.8s ease-in-out infinite;
     }
+    .gblock.d1 { animation-delay: -0.6s; }
+    .gblock.d2 { animation-delay: -1.8s; }
+    .gblock.d3 { animation-delay: -3.1s; }
+    .gblock.d4 { animation-delay: -4.4s; }
+    .gblock.d5 { animation-delay: -2.5s; }
+    .gblock.d6 { animation-delay: -5.2s; }
     .gblock::after {
       content: "";
       position: absolute;
@@ -315,6 +339,50 @@
       opacity: 0.42;
       mix-blend-mode: screen;
       background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.95' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    }
+
+    /* Hero Staggered Entrance & Status Dot */
+    .reveal {
+      opacity: 0;
+      transform: translateY(10px);
+      animation: heroReveal 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    .reveal-1 { animation-delay: 0.04s; }
+    .reveal-2 { animation-delay: 0.14s; }
+    .reveal-3 { animation-delay: 0.22s; }
+    .reveal-4 { animation-delay: 0.30s; }
+
+    .blue-dot {
+      animation: dotPulse 2.4s ease-in-out infinite;
+    }
+
+    @keyframes heroReveal {
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes violetDrift {
+      0%, 100% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+    }
+    @keyframes blockBreath {
+      0%, 100% { opacity: 0.72; transform: scale(1); }
+      50% { opacity: 1; transform: scale(1.012); }
+    }
+    @keyframes gridScan {
+      0% { transform: translateY(-130px); opacity: 0; }
+      15% { opacity: 1; }
+      85% { opacity: 1; }
+      100% { transform: translateY(560px); opacity: 0; }
+    }
+    @keyframes dotPulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.45; transform: scale(0.85); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .hero-right::before, .gblock, .reveal, .blue-dot {
+        animation: none !important;
+        opacity: 1 !important;
+        transform: none !important;
+      }
     }
 
     /* Compatibility Strip */
@@ -613,13 +681,13 @@
 
       <div class="hero-grid">
         <div class="hero-left">
-          <h1 class="hero-h1">
+          <h1 class="hero-h1 reveal reveal-1">
             Meet the coding brain<br />
             built for <span class="blue">production</span>.
             <span class="dim">GenZ CLI.</span>
           </h1>
 
-          <div class="cmd-pill-bar">
+          <div class="cmd-pill-bar reveal reveal-2">
             <div class="brand-pill-select">
               <button class="brand-pill-btn" id="target-toggle" type="button">
                 <span id="target-label">Install</span>
@@ -638,26 +706,26 @@
             <button class="icon-copy" id="hero-copy" type="button" aria-label="Copy install command">Copy</button>
           </div>
 
-          <a class="sub-pill" href="#workflow">
+          <a class="sub-pill reveal reveal-3" href="#workflow">
             <span class="blue-dot"></span>
-            <span>genz production loop · 5 stages</span>
+            <span id="kinetic-status">genz production loop · 5 stages</span>
           </a>
 
-          <p class="hero-metrics">
+          <p class="hero-metrics reveal reveal-4">
             Interview first. <strong>0 invented logic.</strong> Persistent context. <strong>Deterministic gate.</strong>
           </p>
-          <p class="hero-footnote">
+          <p class="hero-footnote reveal reveal-4">
             Open source MIT package on <a href="https://www.npmjs.com/package/@eistiakahmed/genz" target="_blank" rel="noopener">npmjs.com/@eistiakahmed/genz</a> · Node 18+ &amp; Python 3.
           </p>
         </div>
 
         <div class="hero-right" aria-hidden="true">
-          <div></div><div></div><div></div><div class="gblock"></div>
-          <div></div><div class="gblock alt"></div><div class="gblock" style="grid-column: span 2;"></div>
-          <div></div><div></div><div class="gblock mid"></div><div class="gblock alt"></div>
-          <div></div><div class="gblock" style="grid-column: span 3;"></div>
-          <div class="gblock alt"></div><div class="gblock mid" style="grid-column: span 3;"></div>
-          <div></div><div></div><div class="gblock" style="grid-column: span 2;"></div>
+          <div></div><div></div><div></div><div class="gblock d1"></div>
+          <div></div><div class="gblock alt d2"></div><div class="gblock d3" style="grid-column: span 2;"></div>
+          <div></div><div></div><div class="gblock mid d4"></div><div class="gblock alt d1"></div>
+          <div></div><div class="gblock d5" style="grid-column: span 3;"></div>
+          <div class="gblock alt d2"></div><div class="gblock mid d6" style="grid-column: span 3;"></div>
+          <div></div><div></div><div class="gblock d4" style="grid-column: span 2;"></div>
         </div>
       </div>
 
@@ -907,6 +975,22 @@
     document.querySelectorAll('[data-copy]').forEach((btn) => {
       btn.addEventListener('click', () => copyText(btn, btn.dataset.copy));
     });
+
+    const kineticStatus = document.getElementById('kinetic-status');
+    const statusFrames = [
+      'genz production loop · 5 stages',
+      '// 01 context · PROJECT_CONTEXT.md',
+      '// 02 interview · 0 invented logic',
+      '// 03 safety · 3-step blast radius audit',
+      '// 04 gate · tsc + tests + secret scan'
+    ];
+    let statusIdx = 0;
+    if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      setInterval(() => {
+        statusIdx = (statusIdx + 1) % statusFrames.length;
+        kineticStatus.textContent = statusFrames[statusIdx];
+      }, 2800);
+    }
 
     const traces = [
       {
