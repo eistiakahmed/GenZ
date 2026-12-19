@@ -1,54 +1,47 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 220" width="1200" height="220" fill="none">
-  <rect width="1200" height="220" rx="16" fill="#0B1120" stroke="#1E293B" stroke-width="1.5"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 200" width="1200" height="200" fill="none">
+  <rect width="1200" height="200" fill="#000000"/>
+  <rect x="24" y="20" width="1152" height="160" stroke="#242429" stroke-width="1"/>
 
-  <text x="36" y="38" fill="#94A3B8" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" font-weight="600" letter-spacing="1.2">THE GENZ PRODUCTION LOOP</text>
+  <!-- Corner Squares -->
+  <rect x="19" y="15" width="10" height="10" fill="#000000" stroke="#3F3F46" stroke-width="1"/>
+  <rect x="1171" y="15" width="10" height="10" fill="#000000" stroke="#3F3F46" stroke-width="1"/>
+  <rect x="19" y="175" width="10" height="10" fill="#000000" stroke="#3F3F46" stroke-width="1"/>
+  <rect x="1171" y="175" width="10" height="10" fill="#000000" stroke="#3F3F46" stroke-width="1"/>
 
-  <!-- Step 1 -->
-  <g transform="translate(36, 62)">
-    <rect width="204" height="122" rx="12" fill="#0F172A" stroke="#334155" stroke-width="1.2"/>
-    <text x="16" y="28" fill="#38BDF8" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" font-weight="700">01  CONTEXT</text>
-    <text x="16" y="54" fill="#F8FAFC" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="15" font-weight="600">Read Project Docs</text>
-    <text x="16" y="78" fill="#94A3B8" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="12">Load PROJECT_CONTEXT</text>
-    <text x="16" y="96" fill="#94A3B8" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="12">&amp; PROGRESS.md first.</text>
-  </g>
-  <path d="M244 123H264M259 118L264 123L259 128" stroke="#475569" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Column Dividers -->
+  <line x1="254" y1="20" x2="254" y2="180" stroke="#1E1E24" stroke-width="1" stroke-dasharray="4 4"/>
+  <line x1="484" y1="20" x2="484" y2="180" stroke="#1E1E24" stroke-width="1" stroke-dasharray="4 4"/>
+  <line x1="714" y1="20" x2="714" y2="180" stroke="#1E1E24" stroke-width="1" stroke-dasharray="4 4"/>
+  <line x1="944" y1="20" x2="944" y2="180" stroke="#1E1E24" stroke-width="1" stroke-dasharray="4 4"/>
 
-  <!-- Step 2 -->
-  <g transform="translate(268, 62)">
-    <rect width="204" height="122" rx="12" fill="#0F172A" stroke="#6366F1" stroke-width="1.5"/>
-    <text x="16" y="28" fill="#818CF8" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" font-weight="700">02  INTERVIEW</text>
-    <text x="16" y="54" fill="#F8FAFC" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="15" font-weight="600">Clarify Logic</text>
-    <text x="16" y="78" fill="#94A3B8" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="12">Ask questions &amp; Option</text>
-    <text x="16" y="96" fill="#94A3B8" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="12">A/B tradeoffs. Never guess.</text>
-  </g>
-  <path d="M476 123H496M491 118L496 123L491 128" stroke="#475569" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Step 01 -->
+  <text x="46" y="58" fill="#52525B" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" font-weight="600">01 // CONTEXT</text>
+  <text x="46" y="90" fill="#FFFFFF" font-family="-apple-system, BlinkMacSystemFont, 'Inter', sans-serif" font-size="17" font-weight="600">Read Project Docs</text>
+  <text x="46" y="116" fill="#71717A" font-family="-apple-system, BlinkMacSystemFont, 'Inter', sans-serif" font-size="12.5">PROJECT_CONTEXT &amp;</text>
+  <text x="46" y="135" fill="#71717A" font-family="-apple-system, BlinkMacSystemFont, 'Inter', sans-serif" font-size="12.5">PROGRESS.md first.</text>
 
-  <!-- Step 3 -->
-  <g transform="translate(500, 62)">
-    <rect width="204" height="122" rx="12" fill="#0F172A" stroke="#334155" stroke-width="1.2"/>
-    <text x="16" y="28" fill="#38BDF8" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" font-weight="700">03  SAFETY PLAN</text>
-    <text x="16" y="54" fill="#F8FAFC" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="15" font-weight="600">Audit &amp; Approve</text>
-    <text x="16" y="78" fill="#94A3B8" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="12">Map callers, blast radius,</text>
-    <text x="16" y="96" fill="#94A3B8" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="12">and pause for sign-off.</text>
-  </g>
-  <path d="M708 123H728M723 118L728 123L723 128" stroke="#475569" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Step 02 (Highlighted) -->
+  <rect x="255" y="21" width="228" height="158" fill="#09071A"/>
+  <text x="276" y="58" fill="#4F7CFF" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" font-weight="600">02 // INTERVIEW</text>
+  <text x="276" y="90" fill="#FFFFFF" font-family="-apple-system, BlinkMacSystemFont, 'Inter', sans-serif" font-size="17" font-weight="600">Clarify Logic</text>
+  <text x="276" y="116" fill="#A1A1AA" font-family="-apple-system, BlinkMacSystemFont, 'Inter', sans-serif" font-size="12.5">Ask questions &amp; Option</text>
+  <text x="276" y="135" fill="#A1A1AA" font-family="-apple-system, BlinkMacSystemFont, 'Inter', sans-serif" font-size="12.5">A/B tradeoffs. Never guess.</text>
 
-  <!-- Step 4 -->
-  <g transform="translate(732, 62)">
-    <rect width="204" height="122" rx="12" fill="#0F172A" stroke="#334155" stroke-width="1.2"/>
-    <text x="16" y="28" fill="#38BDF8" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" font-weight="700">04  BUILD &amp; GATE</text>
-    <text x="16" y="54" fill="#F8FAFC" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="15" font-weight="600">Ship Minimal Diffs</text>
-    <text x="16" y="78" fill="#94A3B8" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="12">Inline quick fixes or team</text>
-    <text x="16" y="96" fill="#94A3B8" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="12">agents, verified by gate.sh.</text>
-  </g>
-  <path d="M940 123H960M955 118L960 123L955 128" stroke="#475569" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Step 03 -->
+  <text x="506" y="58" fill="#52525B" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" font-weight="600">03 // SAFETY</text>
+  <text x="506" y="90" fill="#FFFFFF" font-family="-apple-system, BlinkMacSystemFont, 'Inter', sans-serif" font-size="17" font-weight="600">Audit &amp; Approve</text>
+  <text x="506" y="116" fill="#71717A" font-family="-apple-system, BlinkMacSystemFont, 'Inter', sans-serif" font-size="12.5">Map blast radius, write</text>
+  <text x="506" y="135" fill="#71717A" font-family="-apple-system, BlinkMacSystemFont, 'Inter', sans-serif" font-size="12.5">spec, pause for sign-off.</text>
 
-  <!-- Step 5 -->
-  <g transform="translate(964, 62)">
-    <rect width="200" height="122" rx="12" fill="#0F172A" stroke="#334155" stroke-width="1.2"/>
-    <text x="16" y="28" fill="#38BDF8" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" font-weight="700">05  SYNC</text>
-    <text x="16" y="54" fill="#F8FAFC" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="15" font-weight="600">Progress &amp; Memory</text>
-    <text x="16" y="78" fill="#94A3B8" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="12">Update PROGRESS.md &amp;</text>
-    <text x="16" y="96" fill="#94A3B8" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="12">SQLite FTS5 memory.</text>
-  </g>
+  <!-- Step 04 -->
+  <text x="736" y="58" fill="#52525B" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" font-weight="600">04 // GATE</text>
+  <text x="736" y="90" fill="#FFFFFF" font-family="-apple-system, BlinkMacSystemFont, 'Inter', sans-serif" font-size="17" font-weight="600">Ship Minimal Diffs</text>
+  <text x="736" y="116" fill="#71717A" font-family="-apple-system, BlinkMacSystemFont, 'Inter', sans-serif" font-size="12.5">Triage inline or team</text>
+  <text x="736" y="135" fill="#71717A" font-family="-apple-system, BlinkMacSystemFont, 'Inter', sans-serif" font-size="12.5">agents; run gate.sh.</text>
+
+  <!-- Step 05 -->
+  <text x="966" y="58" fill="#52525B" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" font-weight="600">05 // SYNC</text>
+  <text x="966" y="90" fill="#FFFFFF" font-family="-apple-system, BlinkMacSystemFont, 'Inter', sans-serif" font-size="17" font-weight="600">Progress &amp; Memory</text>
+  <text x="966" y="116" fill="#71717A" font-family="-apple-system, BlinkMacSystemFont, 'Inter', sans-serif" font-size="12.5">Update daily log &amp;</text>
+  <text x="966" y="135" fill="#71717A" font-family="-apple-system, BlinkMacSystemFont, 'Inter', sans-serif" font-size="12.5">SQLite FTS5 memory.</text>
 </svg>
