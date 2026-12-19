@@ -48,9 +48,16 @@
   <rect x="39" y="361" width="10" height="10" fill="#000000" stroke="#3F3F46" stroke-width="1"/>
   <rect x="1151" y="361" width="10" height="10" fill="#000000" stroke="#3F3F46" stroke-width="1"/>
 
-  <!-- Top Utility Strip -->
-  <text x="64" y="20" fill="#71717A" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5">GENZ CLI  //  v2.1.0</text>
-  <text x="1136" y="20" text-anchor="end" fill="#4F7CFF" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5">20 SKILLS · 10 AGENTS · MIT</text>
+  <!-- Top Utility Strip with Concept 04 Brutalist Wordmark -->
+  <g transform="translate(56, 6) scale(0.27)">
+    <path d="M16 14H60V26H28V54H48V42H38V32H60V66H16V14Z" fill="#FFFFFF"/>
+    <path d="M72 14H114V26H84V34H108V45H84V54H114V66H72V14Z" fill="#FFFFFF"/>
+    <path d="M126 14H140L160 46V14H172V66H158L138 34V66H126V14Z" fill="#FFFFFF"/>
+    <path d="M186 14H238V26L204 54H238V66H186V54L220 26H186V14Z" fill="#4F7CFF"/>
+    <rect x="244" y="54" width="10" height="12" fill="#4328D6"/>
+  </g>
+  <text x="142" y="21" fill="#71717A" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5">//  v2.1.0</text>
+  <text x="1136" y="21" text-anchor="end" fill="#4F7CFF" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5">20 SKILLS · 10 AGENTS · MIT</text>
 
   <!-- Right Asymmetric Grainy Violet Checkerboard (Subtle Animated Breathing) -->
   <g filter="url(#grain)">

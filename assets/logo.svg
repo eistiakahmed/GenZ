@@ -1,10 +1,14 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" fill="none">
-  <rect x="14" y="14" width="100" height="100" rx="24" stroke="#6366F1" stroke-width="6" fill="#0F172A"/>
-  <path d="M46 46L32 64L46 82" stroke="#38BDF8" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
-  <path d="M82 46L96 64L82 82" stroke="#38BDF8" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
-  <circle cx="64" cy="48" r="5" fill="#A855F7"/>
-  <circle cx="54" cy="64" r="5" fill="#38BDF8"/>
-  <circle cx="74" cy="64" r="5" fill="#38BDF8"/>
-  <circle cx="64" cy="80" r="5" fill="#A855F7"/>
-  <path d="M64 53V75M58 61L64 53L70 61M58 67L64 75L70 67" stroke="#E2E8F0" stroke-width="3" stroke-linecap="round"/>
+  <rect x="4" y="4" width="120" height="120" rx="20" fill="#000000" stroke="#27272A" stroke-width="2"/>
+  <g transform="translate(12, 46) scale(0.41)">
+    <!-- G -->
+    <path d="M16 14H60V26H28V54H48V42H38V32H60V66H16V14Z" fill="#FFFFFF"/>
+    <!-- E -->
+    <path d="M72 14H114V26H84V34H108V45H84V54H114V66H72V14Z" fill="#FFFFFF"/>
+    <!-- N -->
+    <path d="M126 14H140L160 46V14H172V66H158L138 34V66H126V14Z" fill="#FFFFFF"/>
+    <!-- Z with blue slash -->
+    <path d="M186 14H238V26L204 54H238V66H186V54L220 26H186V14Z" fill="#4F7CFF"/>
+    <rect x="244" y="54" width="10" height="12" fill="#4328D6"/>
+  </g>
 </svg>
