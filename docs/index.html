@@ -689,9 +689,8 @@
 
           <div class="cmd-pill-bar reveal reveal-2">
             <div class="brand-pill-select">
-              <button class="brand-pill-btn" id="target-toggle" type="button">
+              <button class="brand-pill-btn" id="target-toggle" type="button" aria-haspopup="menu" aria-expanded="false">
                 <span id="target-label">Install</span>
-                <span aria-hidden="true">&#9662;</span>
               </button>
               <div class="target-menu" id="target-menu" role="menu">
                 <button class="target-opt active" data-label="Install" data-cmd="npx -y @eistiakahmed/genz install all"><span>All Agents</span><span>all</span></button>
@@ -703,7 +702,9 @@
               </div>
             </div>
             <div class="cmd-text" id="hero-cmd">npx -y @eistiakahmed/genz install all</div>
-            <button class="icon-copy" id="hero-copy" type="button" aria-label="Copy install command">Copy</button>
+            <button class="icon-copy" id="hero-copy" type="button" aria-label="Copy install command" title="Copy command">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+            </button>
           </div>
 
           <a class="sub-pill reveal reveal-3" href="#workflow">
@@ -871,42 +872,42 @@
             <code class="cli-cmd">npx -y @eistiakahmed/genz install all</code>
             <span class="cli-desc">Install globally across Antigravity, Claude Code, Codex, and global agents.</span>
           </div>
-          <button class="cli-copy" data-copy="npx -y @eistiakahmed/genz install all" type="button">Copy</button>
+          <button class="cli-copy" data-copy="npx -y @eistiakahmed/genz install all" type="button" aria-label="Copy command" title="Copy command"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg></button>
         </div>
         <div class="cli-row">
           <div>
             <code class="cli-cmd">npx -y @eistiakahmed/genz init</code>
             <span class="cli-desc">Scaffold docs/PROJECT_CONTEXT.md, docs/PROGRESS.md, and .genz/RULES.md safely.</span>
           </div>
-          <button class="cli-copy" data-copy="npx -y @eistiakahmed/genz init" type="button">Copy</button>
+          <button class="cli-copy" data-copy="npx -y @eistiakahmed/genz init" type="button" aria-label="Copy command" title="Copy command"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg></button>
         </div>
         <div class="cli-row">
           <div>
             <code class="cli-cmd">npx -y @eistiakahmed/genz doctor</code>
             <span class="cli-desc">Verify Node, Python 3, agent directories, and installed companion plugins.</span>
           </div>
-          <button class="cli-copy" data-copy="npx -y @eistiakahmed/genz doctor" type="button">Copy</button>
+          <button class="cli-copy" data-copy="npx -y @eistiakahmed/genz doctor" type="button" aria-label="Copy command" title="Copy command"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg></button>
         </div>
         <div class="cli-row">
           <div>
             <code class="cli-cmd">npx -y @eistiakahmed/genz gate</code>
             <span class="cli-desc">Validate manifests, shell syntax, local tsc --noEmit, project tests, and secrets.</span>
           </div>
-          <button class="cli-copy" data-copy="npx -y @eistiakahmed/genz gate" type="button">Copy</button>
+          <button class="cli-copy" data-copy="npx -y @eistiakahmed/genz gate" type="button" aria-label="Copy command" title="Copy command"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg></button>
         </div>
         <div class="cli-row">
           <div>
             <code class="cli-cmd">npx -y @eistiakahmed/genz crawl https://docs.example.com --name my-skill --sitemap --register</code>
             <span class="cli-desc">Crawl multi-page public docs with SSRF protection and register a new SKILL.md.</span>
           </div>
-          <button class="cli-copy" data-copy="npx -y @eistiakahmed/genz crawl https://docs.example.com --name my-skill --sitemap --register" type="button">Copy</button>
+          <button class="cli-copy" data-copy="npx -y @eistiakahmed/genz crawl https://docs.example.com --name my-skill --sitemap --register" type="button" aria-label="Copy command" title="Copy command"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg></button>
         </div>
         <div class="cli-row">
           <div>
             <code class="cli-cmd">npx -y @eistiakahmed/genz memory query --q "auth"</code>
             <span class="cli-desc">Query SQLite FTS5 cross-session architectural decisions and bug root causes.</span>
           </div>
-          <button class="cli-copy" data-copy="npx -y @eistiakahmed/genz memory query --q &quot;auth&quot;" type="button">Copy</button>
+          <button class="cli-copy" data-copy="npx -y @eistiakahmed/genz memory query --q &quot;auth&quot;" type="button" aria-label="Copy command" title="Copy command"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg></button>
         </div>
       </div>
     </section>
@@ -964,11 +965,13 @@
       });
     });
 
+    const CHECK_ICON = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#34d399" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>';
+
     function copyText(btn, text) {
       navigator.clipboard?.writeText(text).catch(() => {});
-      const prev = btn.textContent;
-      btn.textContent = 'Copied';
-      setTimeout(() => { btn.textContent = prev; }, 1200);
+      const prev = btn.innerHTML;
+      btn.innerHTML = CHECK_ICON;
+      setTimeout(() => { btn.innerHTML = prev; }, 1200);
     }
 
     heroCopy.addEventListener('click', () => copyText(heroCopy, heroCmd.textContent));
