@@ -1,0 +1,769 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GenZ | Engineering Brain for AI Coding Agents</title>
+  <meta name="description" content="GenZ gives Antigravity, Claude Code, OpenAI Codex, and Cursor a senior engineering workflow: business-logic interviews, persistent project context, 3-step safety audits, 20 built-in skills, and deterministic quality gates." />
+  <style>
+    :root {
+      --bg: #090d16;
+      --surface: #0f1624;
+      --surface-hover: #141d30;
+      --border: rgba(148, 163, 184, 0.14);
+      --border-strong: rgba(148, 163, 184, 0.26);
+      --text: #f8fafc;
+      --text-secondary: #cbd5e1;
+      --muted: #94a3b8;
+      --accent: #6366f1;
+      --accent-soft: rgba(99, 102, 241, 0.14);
+      --accent-text: #a5b4fc;
+      --cyan: #38bdf8;
+      --code-bg: #05080f;
+      --radius: 12px;
+      --max-w: 1120px;
+      --font-sans: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; background: var(--bg); color: var(--text); font-family: var(--font-sans); -webkit-font-smoothing: antialiased; }
+    body { line-height: 1.6; }
+    a { color: inherit; text-decoration: none; }
+
+    .container { max-width: var(--max-w); margin: 0 auto; padding: 0 24px; }
+
+    /* Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(9, 13, 22, 0.86);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav {
+      height: 64px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 16px;
+      letter-spacing: -0.02em;
+    }
+    .brand-tag {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--accent-text);
+      background: var(--accent-soft);
+      border: 1px solid rgba(99, 102, 241, 0.3);
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      font-size: 14px;
+      color: var(--muted);
+    }
+    .nav-links a:hover { color: var(--text); }
+    .nav-actions { display: flex; align-items: center; gap: 10px; }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 8px 14px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      cursor: pointer;
+      transition: transform 0.15s ease, border-color 0.15s ease, background 0.15s ease;
+    }
+    .btn:hover { border-color: var(--border-strong); background: var(--surface-hover); transform: translateY(-1px); }
+    .btn-primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff;
+    }
+    .btn-primary:hover { background: #4f46e5; border-color: #4f46e5; }
+
+    /* Hero */
+    .hero {
+      padding: 88px 0 80px;
+      border-bottom: 1px solid var(--border);
+      background-image: linear-gradient(to right, rgba(148,163,184,0.04) 1px, transparent 1px),
+                        linear-gradient(to bottom, rgba(148,163,184,0.04) 1px, transparent 1px);
+      background-size: 48px 48px;
+    }
+    .hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--accent-text);
+      background: var(--accent-soft);
+      border: 1px solid rgba(99, 102, 241, 0.3);
+      padding: 5px 12px;
+      border-radius: 999px;
+      margin-bottom: 24px;
+    }
+    .hero h1 {
+      font-size: clamp(36px, 5vw, 56px);
+      line-height: 1.08;
+      letter-spacing: -0.03em;
+      font-weight: 700;
+      max-width: 820px;
+      margin-bottom: 20px;
+    }
+    .hero-sub {
+      font-size: clamp(16px, 2vw, 19px);
+      color: var(--text-secondary);
+      max-width: 700px;
+      margin-bottom: 36px;
+    }
+
+    /* Interactive Install Box */
+    .install-panel {
+      max-width: 720px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+    }
+    .install-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
+      padding: 8px 10px;
+      border-bottom: 1px solid var(--border);
+      background: rgba(5, 8, 15, 0.5);
+    }
+    .tab-btn {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--muted);
+      background: transparent;
+      border: 1px solid transparent;
+      padding: 5px 10px;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+    .tab-btn:hover { color: var(--text); }
+    .tab-btn.active {
+      color: var(--text);
+      background: var(--surface-hover);
+      border-color: var(--border-strong);
+    }
+    .install-cmd-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 16px 18px;
+      background: var(--code-bg);
+    }
+    .install-cmd {
+      font-family: var(--font-mono);
+      font-size: 14px;
+      color: var(--text);
+      overflow-x: auto;
+      white-space: nowrap;
+    }
+    .install-cmd .prompt { color: var(--cyan); margin-right: 10px; user-select: none; }
+    .copy-btn {
+      flex-shrink: 0;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--text-secondary);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 6px 12px;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+    .copy-btn:hover { border-color: var(--border-strong); color: var(--text); }
+
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 24px;
+      margin-top: 28px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .hero-meta strong { color: var(--text); font-weight: 600; }
+
+    /* Sections */
+    section { padding: 80px 0; border-bottom: 1px solid var(--border); }
+    .section-kicker {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--cyan);
+      margin-bottom: 10px;
+    }
+    .section-title {
+      font-size: clamp(26px, 3vw, 36px);
+      letter-spacing: -0.025em;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+    .section-desc {
+      color: var(--muted);
+      max-width: 660px;
+      margin-bottom: 36px;
+      font-size: 15px;
+    }
+
+    /* 5-Step Workflow */
+    .workflow-grid {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+    .step-card {
+      text-align: left;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px 16px;
+      cursor: pointer;
+      transition: transform 0.15s ease, border-color 0.15s ease;
+    }
+    .step-card:hover { transform: translateY(-2px); border-color: var(--border-strong); }
+    .step-card.active { border-color: var(--accent); background: #121a2d; }
+    .step-num {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--cyan);
+      margin-bottom: 8px;
+      display: block;
+    }
+    .step-card.active .step-num { color: var(--accent-text); }
+    .step-card h3 { font-size: 15px; font-weight: 600; color: var(--text); margin-bottom: 6px; }
+    .step-card p { font-size: 13px; color: var(--muted); line-height: 1.45; }
+
+    .workflow-detail {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px 24px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .workflow-detail h4 { font-size: 15px; margin-bottom: 4px; }
+    .workflow-detail p { font-size: 14px; color: var(--text-secondary); max-width: 720px; }
+    .workflow-pill {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--accent-text);
+      background: var(--code-bg);
+      border: 1px solid var(--border);
+      padding: 8px 12px;
+      border-radius: 8px;
+    }
+
+    /* Capabilities Grid */
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      transition: transform 0.15s ease, border-color 0.15s ease;
+    }
+    .card:hover { transform: translateY(-2px); border-color: var(--border-strong); }
+    .card-tag {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--cyan);
+      margin-bottom: 10px;
+      display: inline-block;
+    }
+    .card h3 { font-size: 17px; font-weight: 600; margin-bottom: 8px; }
+    .card p { font-size: 14px; color: var(--muted); line-height: 1.55; }
+    .card code {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--text-secondary);
+      background: var(--code-bg);
+      padding: 2px 5px;
+      border-radius: 4px;
+    }
+
+    /* Filterable Skills Explorer */
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 24px;
+    }
+    .filter-btn {
+      font-size: 13px;
+      font-weight: 500;
+      padding: 7px 14px;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      cursor: pointer;
+    }
+    .filter-btn:hover { color: var(--text); border-color: var(--border-strong); }
+    .filter-btn.active {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: var(--accent-text);
+    }
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+    }
+    .skill-item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 16px;
+    }
+    .skill-item code {
+      font-family: var(--font-mono);
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text);
+      display: block;
+      margin-bottom: 6px;
+    }
+    .skill-item span { font-size: 12.5px; color: var(--muted); display: block; line-height: 1.45; }
+
+    /* CLI Table */
+    .cli-list {
+      display: grid;
+      gap: 10px;
+    }
+    .cli-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px 18px;
+    }
+    .cli-left { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+    .cli-left code {
+      font-family: var(--font-mono);
+      font-size: 13.5px;
+      color: var(--text);
+      word-break: break-word;
+    }
+    .cli-left span { font-size: 13px; color: var(--muted); }
+
+    /* Footer */
+    footer { padding: 48px 0; color: var(--muted); font-size: 13.5px; }
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .footer-links { display: flex; flex-wrap: wrap; gap: 20px; }
+    .footer-links a:hover { color: var(--text); }
+
+    @media (max-width: 1024px) {
+      .workflow-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .cards-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .skills-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 640px) {
+      .nav-links { display: none; }
+      .hero { padding: 56px 0; }
+      section { padding: 56px 0; }
+      .workflow-grid, .cards-grid, .skills-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a class="brand" href="#">
+        <svg width="28" height="28" viewBox="0 0 128 128" fill="none" aria-hidden="true">
+          <rect x="8" y="8" width="112" height="112" rx="24" stroke="#6366F1" stroke-width="8" fill="#0F172A"/>
+          <path d="M46 46L32 64L46 82" stroke="#38BDF8" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M82 46L96 64L82 82" stroke="#38BDF8" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="64" cy="48" r="5" fill="#818CF8"/>
+          <circle cx="64" cy="80" r="5" fill="#818CF8"/>
+          <path d="M64 53V75" stroke="#E2E8F0" stroke-width="4"/>
+        </svg>
+        <span>GenZ</span>
+        <span class="brand-tag">v2.1.0</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="#workflow">Workflow</a>
+        <a href="#capabilities">Capabilities</a>
+        <a href="#skills">Skills &amp; Agents</a>
+        <a href="#cli">CLI</a>
+      </nav>
+      <div class="nav-actions">
+        <a class="btn" href="https://www.npmjs.com/package/@eistiakahmed/genz" target="_blank" rel="noopener">npm</a>
+        <a class="btn btn-primary" href="https://github.com/eistiakahmed/GenZ" target="_blank" rel="noopener">GitHub</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container">
+        <div class="hero-eyebrow">ANTIGRAVITY · CLAUDE CODE · CODEX · CURSOR</div>
+        <h1>An engineering brain for AI coding agents built for production software.</h1>
+        <p class="hero-sub">
+          Stop AI from inventing business logic or burning token limits rescanning your repository. GenZ enforces interactive discovery, persistent project context, 3-step safety audits, and deterministic quality gates.
+        </p>
+
+        <div class="install-panel">
+          <div class="install-tabs" role="tablist" aria-label="Install target">
+            <button class="tab-btn active" data-cmd="npx -y @eistiakahmed/genz install all">All Agents</button>
+            <button class="tab-btn" data-cmd="npx -y @eistiakahmed/genz init">Init Project</button>
+            <button class="tab-btn" data-cmd="npx -y @eistiakahmed/genz install antigravity">Antigravity</button>
+            <button class="tab-btn" data-cmd="npx -y @eistiakahmed/genz install claude">Claude Code</button>
+            <button class="tab-btn" data-cmd="npx -y @eistiakahmed/genz install codex">Codex</button>
+            <button class="tab-btn" data-cmd="npx -y @eistiakahmed/genz install cursor">Cursor</button>
+          </div>
+          <div class="install-cmd-row">
+            <div class="install-cmd"><span class="prompt">$</span><span id="active-cmd">npx -y @eistiakahmed/genz install all</span></div>
+            <button class="copy-btn" id="copy-hero-btn" type="button">Copy</button>
+          </div>
+        </div>
+
+        <div class="hero-meta">
+          <span><strong>20</strong> Built-in Skills</span>
+          <span><strong>10</strong> Subagent Roles</span>
+          <span><strong>0</strong> Manual Slash Commands</span>
+          <span><strong>MIT</strong> Open Source</span>
+        </div>
+      </div>
+    </section>
+
+    <section id="workflow">
+      <div class="container">
+        <div class="section-kicker">Production Loop</div>
+        <h2 class="section-title">How GenZ protects live codebases</h2>
+        <p class="section-desc">Click any stage to inspect what GenZ enforces before a single line of application code changes.</p>
+
+        <div class="workflow-grid" id="workflow-steps">
+          <button class="step-card active" data-step="0" type="button">
+            <span class="step-num">01 CONTEXT</span>
+            <h3>Read Project Docs</h3>
+            <p>Load compact context &amp; progress files before scanning the repo.</p>
+          </button>
+          <button class="step-card" data-step="1" type="button">
+            <span class="step-num">02 INTERVIEW</span>
+            <h3>Clarify Logic</h3>
+            <p>Ask targeted questions &amp; Option A/B tradeoffs. Never guess.</p>
+          </button>
+          <button class="step-card" data-step="2" type="button">
+            <span class="step-num">03 SAFETY PLAN</span>
+            <h3>Audit &amp; Approve</h3>
+            <p>Map blast radius, write pre-work spec, pause for sign-off.</p>
+          </button>
+          <button class="step-card" data-step="3" type="button">
+            <span class="step-num">04 BUILD &amp; GATE</span>
+            <h3>Ship Minimal Diffs</h3>
+            <p>Triage quick fixes inline or delegate slices; run gate.sh.</p>
+          </button>
+          <button class="step-card" data-step="4" type="button">
+            <span class="step-num">05 SYNC</span>
+            <h3>Progress &amp; Memory</h3>
+            <p>Update daily progress log and SQLite FTS5 memory.</p>
+          </button>
+        </div>
+
+        <div class="workflow-detail" id="workflow-detail">
+          <div>
+            <h4 id="detail-title">01. Persistent Context Before Full-Repo Rescans</h4>
+            <p id="detail-body">Reads docs/PROJECT_CONTEXT.md, docs/PROGRESS.md, and .genz/memory.json first so agents open only the files needed for the active task, saving token quota on every turn.</p>
+          </div>
+          <div class="workflow-pill" id="detail-pill">skills/brain-project-sync/SKILL.md</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="capabilities">
+      <div class="container">
+        <div class="section-kicker">Capabilities</div>
+        <h2 class="section-title">Built for senior engineering discipline</h2>
+        <p class="section-desc">Every module works standalone out of the box and coordinates cleanly with your existing plugins.</p>
+
+        <div class="cards-grid">
+          <article class="card">
+            <span class="card-tag">ZERO GUESSING</span>
+            <h3>Interactive Business-Logic Interview</h3>
+            <p><code>brain-interview</code> asks 3-5 focused questions about actors, state transitions, and production invariants, presenting Option A (Recommended) vs. Option B before planning.</p>
+          </article>
+          <article class="card">
+            <span class="card-tag">QUOTA SAVER</span>
+            <h3>Project Context &amp; Daily Progress</h3>
+            <p><code>genz init</code> scaffolds <code>docs/PROJECT_CONTEXT.md</code>, <code>docs/PROGRESS.md</code>, and <code>.genz/RULES.md</code> to track done today, in progress, tomorrow's queue, and incoming tasks.</p>
+          </article>
+          <article class="card">
+            <span class="card-tag">ENTERPRISE DELIVERY</span>
+            <h3>Forward-Deployed Engineering (FDSE)</h3>
+            <p><code>brain-fde</code> pairs GSDC FDE pillars with embedded client discovery, thin adapter boundaries between core product and client glue, dirty data migrations, and clean roll-offs.</p>
+          </article>
+          <article class="card">
+            <span class="card-tag">ECOSYSTEM</span>
+            <h3>Companion Plugin Synergy</h3>
+            <p>Coordinates cleanly with <code>ponytail</code>, <code>gstack</code>, <code>superpowers</code>, <code>ecc-fullstack-kit</code>, <code>impeccable</code>, <code>security-audit-skill</code>, <code>gsd-core</code>, and <code>rea</code> with clear ownership boundaries.</p>
+          </article>
+          <article class="card">
+            <span class="card-tag">SELF-EXTENDING</span>
+            <h3>Docs Crawler &amp; Auto-Skill Maker</h3>
+            <p><code>genz crawl</code> fetches public multi-page docs with SSRF protection and optional <code>--sitemap</code> seeding, generating and registering new <code>SKILL.md</code> files automatically.</p>
+          </article>
+          <article class="card">
+            <span class="card-tag">VERIFICATION</span>
+            <h3>Deterministic Quality Gate &amp; Memory</h3>
+            <p><code>genz gate</code> validates manifests, shell syntax, local <code>tsc --noEmit</code>, project tests, and secrets. Decisions persist in <code>.genz/memory.json</code> with SQLite FTS5 BM25 search.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="skills">
+      <div class="container">
+        <div class="section-kicker">Auto-Routed Catalog</div>
+        <h2 class="section-title">20 Built-In Skills &amp; 10 Subagents</h2>
+        <p class="section-desc">No manual slash commands. GenZ routes automatically based on task intent.</p>
+
+        <div class="filter-bar" id="skill-filters">
+          <button class="filter-btn active" data-filter="all" type="button">All (30)</button>
+          <button class="filter-btn" data-filter="core" type="button">Core &amp; FDE (7)</button>
+          <button class="filter-btn" data-filter="stack" type="button">Full-Stack (5)</button>
+          <button class="filter-btn" data-filter="ops" type="button">Ops, Security &amp; QA (6)</button>
+          <button class="filter-btn" data-filter="tools" type="button">Memory &amp; Crawler (2)</button>
+          <button class="filter-btn" data-filter="agents" type="button">10 Subagents</button>
+        </div>
+
+        <div class="skills-grid" id="skills-grid"></div>
+      </div>
+    </section>
+
+    <section id="cli">
+      <div class="container">
+        <div class="section-kicker">Command Line</div>
+        <h2 class="section-title">CLI Reference</h2>
+        <p class="section-desc">Run directly with npx without global installation overhead.</p>
+
+        <div class="cli-list">
+          <div class="cli-row">
+            <div class="cli-left">
+              <code>npx -y @eistiakahmed/genz install all</code>
+              <span>Install across Antigravity, Claude Code, Codex, and global agents</span>
+            </div>
+            <button class="copy-btn" data-copy="npx -y @eistiakahmed/genz install all" type="button">Copy</button>
+          </div>
+          <div class="cli-row">
+            <div class="cli-left">
+              <code>npx -y @eistiakahmed/genz init</code>
+              <span>Scaffold docs/PROJECT_CONTEXT.md, docs/PROGRESS.md, and .genz/RULES.md</span>
+            </div>
+            <button class="copy-btn" data-copy="npx -y @eistiakahmed/genz init" type="button">Copy</button>
+          </div>
+          <div class="cli-row">
+            <div class="cli-left">
+              <code>npx -y @eistiakahmed/genz doctor</code>
+              <span>Verify Node, Python 3, agent paths, and installed companion plugins</span>
+            </div>
+            <button class="copy-btn" data-copy="npx -y @eistiakahmed/genz doctor" type="button">Copy</button>
+          </div>
+          <div class="cli-row">
+            <div class="cli-left">
+              <code>npx -y @eistiakahmed/genz gate</code>
+              <span>Run manifest, syntax, local TypeScript, test suite, and secret scan checks</span>
+            </div>
+            <button class="copy-btn" data-copy="npx -y @eistiakahmed/genz gate" type="button">Copy</button>
+          </div>
+          <div class="cli-row">
+            <div class="cli-left">
+              <code>npx -y @eistiakahmed/genz crawl https://docs.example.com --name my-skill --sitemap --register</code>
+              <span>Crawl multi-page documentation and auto-register a new SKILL.md</span>
+            </div>
+            <button class="copy-btn" data-copy="npx -y @eistiakahmed/genz crawl https://docs.example.com --name my-skill --sitemap --register" type="button">Copy</button>
+          </div>
+          <div class="cli-row">
+            <div class="cli-left">
+              <code>npx -y @eistiakahmed/genz memory query --q "auth"</code>
+              <span>Search cross-session decisions and root causes via SQLite FTS5</span>
+            </div>
+            <button class="copy-btn" data-copy="npx -y @eistiakahmed/genz memory query --q &quot;auth&quot;" type="button">Copy</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <span>GenZ v2.1.0 · MIT License · Built by eistiakahmed</span>
+      <div class="footer-links">
+        <a href="https://github.com/eistiakahmed/GenZ" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://www.npmjs.com/package/@eistiakahmed/genz" target="_blank" rel="noopener">npm Package</a>
+        <a href="https://github.com/eistiakahmed/GenZ/blob/main/docs/features/genz.md" target="_blank" rel="noopener">Feature Spec</a>
+        <a href="https://github.com/eistiakahmed/GenZ/blob/main/docs/DOCUMENTATION_STANDARD.md" target="_blank" rel="noopener">Doc Standard</a>
+        <a href="https://github.com/eistiakahmed/GenZ/blob/main/CONTRIBUTING.md" target="_blank" rel="noopener">Contributing</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const tabs = document.querySelectorAll('.tab-btn');
+    const activeCmd = document.getElementById('active-cmd');
+    const copyHeroBtn = document.getElementById('copy-hero-btn');
+
+    tabs.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        tabs.forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        activeCmd.textContent = btn.dataset.cmd;
+      });
+    });
+
+    function flashCopy(btn, text) {
+      navigator.clipboard?.writeText(text).catch(() => {});
+      const prev = btn.textContent;
+      btn.textContent = 'Copied';
+      setTimeout(() => { btn.textContent = prev; }, 1400);
+    }
+
+    copyHeroBtn.addEventListener('click', () => flashCopy(copyHeroBtn, activeCmd.textContent));
+    document.querySelectorAll('[data-copy]').forEach((btn) => {
+      btn.addEventListener('click', () => flashCopy(btn, btn.dataset.copy));
+    });
+
+    const workflowData = [
+      {
+        title: '01. Persistent Context Before Full-Repo Rescans',
+        body: 'Reads docs/PROJECT_CONTEXT.md, docs/PROGRESS.md, and .genz/memory.json first so agents open only the files needed for the active task, saving token quota on every turn.',
+        pill: 'skills/brain-project-sync/SKILL.md'
+      },
+      {
+        title: '02. Zero Self-Invented Business Logic',
+        body: 'Asks 3-5 focused questions about actors, workflows, edge cases, and production constraints. Recommends Option A vs. Option B with clear tradeoffs and waits for explicit sign-off.',
+        pill: 'skills/brain-interview/SKILL.md'
+      },
+      {
+        title: '03. 3-Step Safety Audit & Approval Barrier',
+        body: 'Maps callers and blast radius via gitnexus or grep, produces a Regression Risk Report and Preservation Guarantee in docs/, and pauses until you confirm Proceed or Approved.',
+        pill: 'skills/brain-safety-plan/SKILL.md'
+      },
+      {
+        title: '04. Triage Execution & Deterministic Quality Gate',
+        body: 'Handles quick 1-2 line fixes inline to save quota; delegates heavy parallel slices to specialized subagents and verifies everything with scripts/gate.sh.',
+        pill: 'scripts/gate.sh'
+      },
+      {
+        title: '05. Daily Progress Log & Cross-Session Memory',
+        body: 'Updates Completed Today, In Progress, Remaining / Next Session, and Incoming Backlog in docs/PROGRESS.md, then stores durable decisions in SQLite FTS5 memory.',
+        pill: 'scripts/memory_store.py'
+      }
+    ];
+
+    const stepCards = document.querySelectorAll('.step-card');
+    const detailTitle = document.getElementById('detail-title');
+    const detailBody = document.getElementById('detail-body');
+    const detailPill = document.getElementById('detail-pill');
+
+    stepCards.forEach((card) => {
+      card.addEventListener('click', () => {
+        stepCards.forEach((c) => c.classList.remove('active'));
+        card.classList.add('active');
+        const item = workflowData[Number(card.dataset.step)];
+        detailTitle.textContent = item.title;
+        detailBody.textContent = item.body;
+        detailPill.textContent = item.pill;
+      });
+    });
+
+    const catalog = [
+      { name: 'genz', cat: 'core', desc: 'Root orchestrator, task-size triage, and companion router.' },
+      { name: 'brain-interview', cat: 'core', desc: 'Interactive business-logic questionnaire and Option A/B gate.' },
+      { name: 'brain-project-sync', cat: 'core', desc: 'Persistent PROJECT_CONTEXT.md and daily PROGRESS.md sync.' },
+      { name: 'brain-safety-plan', cat: 'core', desc: '3-step codebase audit, regression risk report, and pause barrier.' },
+      { name: 'brain-mentor', cat: 'core', desc: 'Principal Engineer mode explaining why and comparing tradeoffs.' },
+      { name: 'brain-fde', cat: 'core', desc: 'Forward-Deployed Engineer (FDSE) client delivery & roll-off.' },
+      { name: 'brain-architect-system', cat: 'core', desc: 'Scalability, multi-tenancy, caching, and business system design.' },
+      { name: 'brain-design', cat: 'stack', desc: 'Figma-to-production UI craft, tokens, WCAG 2.2, real UI states.' },
+      { name: 'brain-backend', cat: 'stack', desc: 'Clean/Hexagonal APIs, validation, queues, and error hierarchies.' },
+      { name: 'brain-sql', cat: 'stack', desc: 'Normalization, B-Tree/GIN indexing, EXPLAIN ANALYZE, migrations.' },
+      { name: 'brain-fullstack', cat: 'stack', desc: 'End-to-end vertical slices across MERN, Python, Flutter, Rust.' },
+      { name: 'brain-ai', cat: 'stack', desc: 'Structured outputs, hybrid RAG, evals, and prompt-injection defense.' },
+      { name: 'brain-devops', cat: 'ops', desc: 'Multi-stage Docker, CI/CD, Nginx, /healthz, zero-downtime rollout.' },
+      { name: 'brain-security', cat: 'ops', desc: 'OWASP Top 10, STRIDE, Auth/RBAC/JWT, SSRF/SQLi/XSS audits.' },
+      { name: 'brain-debug', cat: 'ops', desc: 'Reproduce-first debugging, failing regression tests, minimal fixes.' },
+      { name: 'brain-testing', cat: 'ops', desc: 'Unit, integration, API contracts, Playwright E2E, load testing.' },
+      { name: 'brain-performance', cat: 'ops', desc: 'Core Web Vitals, latency budgets, profiling, OpenTelemetry.' },
+      { name: 'brain-git', cat: 'ops', desc: 'Git worktrees, atomic conventional commits, safe reverts.' },
+      { name: 'brain-memory', cat: 'tools', desc: 'Cross-session SQLite FTS5 BM25 memory with file locking.' },
+      { name: 'brain-skill-maker', cat: 'tools', desc: 'Multi-page docs crawler and automatic SKILL.md registration.' },
+      { name: 'brain-business-analyst', cat: 'agents', desc: 'Subagent: client actors, user flows, and MVP scoping.' },
+      { name: 'brain-architect', cat: 'agents', desc: 'Subagent: blast radius, API contracts, and system tradeoffs.' },
+      { name: 'brain-designer', cat: 'agents', desc: 'Subagent: UI hierarchy, design tokens, and responsive states.' },
+      { name: 'brain-db-engineer', cat: 'agents', desc: 'Subagent: schema design, indices, and safe DDL migrations.' },
+      { name: 'brain-implementer', cat: 'agents', desc: 'Subagent: scoped minimal-diff code implementation.' },
+      { name: 'brain-qa-tester', cat: 'agents', desc: 'Subagent: regression tests, edge cases, and E2E verification.' },
+      { name: 'brain-security', cat: 'agents', desc: 'Subagent: trust boundaries, auth checks, and threat review.' },
+      { name: 'brain-devops', cat: 'agents', desc: 'Subagent: Docker, pipelines, health checks, and runbooks.' },
+      { name: 'brain-performance', cat: 'agents', desc: 'Subagent: profiling, query optimization, and caching.' },
+      { name: 'brain-reviewer', cat: 'agents', desc: 'Subagent: final diff audit against plan and documentation.' }
+    ];
+
+    const skillsGrid = document.getElementById('skills-grid');
+    const filterBtns = document.querySelectorAll('.filter-btn');
+
+    function renderCatalog(filter) {
+      const items = filter === 'all' ? catalog : catalog.filter((i) => i.cat === filter);
+      skillsGrid.innerHTML = items.map((i) => `
+        <div class="skill-item">
+          <code>${i.name}</code>
+          <span>${i.desc}</span>
+        </div>
+      `).join('');
+    }
+
+    filterBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        filterBtns.forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        renderCatalog(btn.dataset.filter);
+      });
+    });
+
+    renderCatalog('all');
+  </script>
+</body>
+</html>
